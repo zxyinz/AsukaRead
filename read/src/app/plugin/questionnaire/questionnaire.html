@@ -1,0 +1,126 @@
+<form [attr.id]="form_id()" (submit)="Submit($event)">
+    @if (data().title || data().subtitle) {
+        <header>
+            @if (data().title) { <h2>{{ data().title }}</h2> }
+            @if (data().subtitle) { <p>{{ data().subtitle }}</p> }
+        </header>
+    }
+
+    @for (item of questions(); track item.question.id; let index = $index) {
+        @let question = item.question;
+        @if (index === 0 || questions()[index - 1].question.type !== question.type) {
+            <h3 class="question-type-label">
+                {{ ui(question_type_labels[question.type]) }}
+                @if (show_feedback() && evaluation()) {
+                    <span class="type-feedback-counts">
+                        <span class="correct-count" [attr.aria-label]="ui('正确') + ': ' + feedback_counts()[question.type].correct">
+                            {{ feedback_counts()[question.type].correct }}
+                        </span>
+                        <span class="wrong-count" [attr.aria-label]="ui('错误') + ': ' + feedback_counts()[question.type].wrong">
+                            {{ feedback_counts()[question.type].wrong }}
+                        </span>
+                    </span>
+                }
+            </h3>
+        }
+        <div class="question-row" [class.with-evidence]="show_feedback() && !!article()">
+        <fieldset [attr.aria-label]="question.title" [attr.data-understanding]="item.evaluation?.understanding">
+            <h4 class="question-title">{{ index + 1 }}.
+                @if (question.title !== question_type_labels[question.type]) { {{ question.title }} }
+            </h4>
+            @if (question.content) {
+                <markdown-renderer [elements]="item.elements" />
+            }
+
+            <div class="question-answers">
+                @switch (question.type) {
+                    @case (question_type.BOOLEAN) {
+                        <label class="option" [attr.data-feedback]="item.true_feedback">
+                            <input type="radio" [name]="question.id" [checked]="answers()[question.id] === true"
+                                (change)="SetAnswer(question.id, true)">
+                            <span>
+                                <icon class="option-check" [size]="18" color="var(--option-check-color, #2e9b57)" aria-hidden="true">check</icon>
+                                <span class="option-copy"><markdown-renderer [elements]="item.true_label_elements" [theme]="option_theme" /></span>
+                            </span>
+                        </label>
+                        <label class="option" [attr.data-feedback]="item.false_feedback">
+                            <input type="radio" [name]="question.id" [checked]="answers()[question.id] === false"
+                                (change)="SetAnswer(question.id, false)">
+                            <span>
+                                <icon class="option-check" [size]="18" color="var(--option-check-color, #2e9b57)" aria-hidden="true">check</icon>
+                                <span class="option-copy"><markdown-renderer [elements]="item.false_label_elements" [theme]="option_theme" /></span>
+                            </span>
+                        </label>
+                    }
+                    @case (question_type.SINGLE_CHOICE) {
+                        @for (option of item.options; track option.id) {
+                            <label class="option" [attr.data-feedback]="option.feedback">
+                                <input type="radio" [name]="question.id" [checked]="answers()[question.id] === option.id"
+                                    (change)="SetAnswer(question.id, option.id)">
+                                <span>
+                                    <icon class="option-check" [size]="18" color="var(--option-check-color, #2e9b57)" aria-hidden="true">check</icon>
+                                    <span class="option-copy">
+                                        <markdown-renderer [elements]="option.label_elements" [theme]="option_theme" />
+                                        @if (option.description_elements.length) {
+                                            <small><markdown-renderer [elements]="option.description_elements" [theme]="option_theme" /></small>
+                                        }
+                                    </span>
+                                </span>
+                            </label>
+                        }
+                    }
+                    @case (question_type.MULTIPLE_CHOICE) {
+                        @for (option of item.options; track option.id) {
+                            <label class="option" [attr.data-feedback]="option.feedback">
+                                <input #checkbox type="checkbox" [checked]="IsSelected(question.id, option.id)"
+                                    (change)="SetMultipleChoice(question.id, option.id, checkbox.checked)">
+                                <span>
+                                    <icon class="option-check" [size]="18" color="var(--option-check-color, #2e9b57)" aria-hidden="true">check</icon>
+                                    <span class="option-copy">
+                                        <markdown-renderer [elements]="option.label_elements" [theme]="option_theme" />
+                                        @if (option.description_elements.length) {
+                                            <small><markdown-renderer [elements]="option.description_elements" [theme]="option_theme" /></small>
+                                        }
+                                    </span>
+                                </span>
+                            </label>
+                        }
+                    }
+                    @case (question_type.TEXT) {
+                        @if (question.multiline !== false) {
+                            <textarea #text_area rows="4" [attr.aria-label]="question.title"
+                                [placeholder]="question.placeholder ?? ''" [value]="answers()[question.id] ?? ''"
+                                (input)="SetAnswer(question.id, text_area.value)"></textarea>
+                        } @else {
+                            <input #text_input type="text" [attr.aria-label]="question.title"
+                                [placeholder]="question.placeholder ?? ''" [value]="answers()[question.id] ?? ''"
+                                (input)="SetAnswer(question.id, text_input.value)">
+                        }
+                    }
+                }
+            </div>
+            @if (item.evaluation) {
+                <section class="question-feedback" [attr.aria-label]="ui('测评反馈')">
+                    <markdown-renderer [elements]="item.feedback_elements" />
+                </section>
+            }
+        </fieldset>
+        @if (show_feedback()) {
+            @if (article(); as source_article) {
+                <aside class="question-evidence" [attr.aria-label]="question.title + ' · ' + ui('题目依据')"
+                    animate.enter="evidence-enter" animate.leave="evidence-leave">
+                    <question-evidence-card [article]="source_article" [question]="question"
+                        (reference_selected)="reference_selected.emit($event)" />
+                </aside>
+            }
+        }
+        </div>
+    }
+
+    @if (!form_id()) {
+        <div class="submit-actions">
+            <button type="submit">{{ data().submit_label ?? ui('提交') }}</button>
+            <small>{{ ui('可只提交已作答题目') }}</small>
+        </div>
+    }
+</form>

@@ -1,0 +1,177 @@
+:host {
+    display: block;
+    color: var(--viewer-text);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+form {
+    display: grid;
+    gap: 24px;
+}
+
+.question-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0fr);
+    align-items: start;
+    min-width: 0;
+    column-gap: 0;
+    transition: grid-template-columns 240ms ease, column-gap 240ms ease;
+}
+.question-row.with-evidence { grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr); column-gap: 16px; }
+.question-evidence { min-width: 0; }
+.evidence-enter { animation: evidence-appear 220ms ease-out; }
+.evidence-leave { animation: evidence-appear 160ms ease-in reverse; }
+@keyframes evidence-appear {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .question-row { transition: none; }
+    .evidence-enter, .evidence-leave { animation: none; }
+}
+
+header h2, header p {
+    margin: 0;
+}
+
+header p, small {
+    color: var(--viewer-text-secondary);
+}
+
+header p {
+    margin-top: 8px;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 16px 20px 20px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--viewer-surface);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
+}
+fieldset[data-understanding='correct'] { background: #edf7ef; }
+fieldset[data-understanding='partial'] { background: #fff7e8; }
+fieldset[data-understanding='needs_review'] { background: #fff0ed; }
+fieldset[data-understanding='undetermined'] { background: #edf0f2; }
+
+.question-type-label {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-self: start;
+    margin: 0;
+    color: var(--viewer-text);
+    font-size: 18px;
+    font-weight: 600;
+}
+.type-feedback-counts, .type-feedback-counts > span { display: inline-flex; align-items: center; gap: 4px; }
+.type-feedback-counts { gap: 12px; }
+.correct-count { color: #287b46; }
+.wrong-count { color: #c43d35; }
+
+.question-title {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.question-answers {
+    display: grid;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.question-feedback { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--viewer-border); }
+
+.option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    clip-path: inset(50%);
+}
+
+.option > span {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    color: var(--viewer-text-secondary);
+    background: var(--viewer-surface-subtle);
+    transition: color 150ms ease, background-color 150ms ease;
+}
+
+.option:hover > span {
+    color: var(--viewer-text);
+    background: var(--viewer-hover);
+}
+
+.option input:checked + span {
+    color: var(--viewer-text);
+    background: var(--viewer-selected);
+}
+.option[data-feedback='correct'] input + span { color: #287b46; background: #d4ecdd; }
+.option[data-feedback='incorrect'] { --option-check-color: #c43d35; }
+.option[data-feedback='incorrect'] input + span { color: #c43d35; background: #f8d9d5; }
+
+.option-check { display: none; flex: 0 0 18px; margin-top: 2px; }
+.option-copy { flex: 1; min-width: 0; --markdown-font-size: 13px; --markdown-line-height: 1.6; --markdown-block-spacing: 8px; }
+.option input:checked + span .option-check { display: inline-flex; }
+
+.option input:focus-visible + span {
+    outline: 2px solid var(--viewer-focus);
+    outline-offset: 2px;
+}
+
+small {
+    display: block;
+    margin-top: 4px;
+}
+
+textarea, input[type='text'] {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--viewer-surface-subtle);
+    color: inherit;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.submit-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.submit-actions small { margin: 0; }
+
+button {
+    justify-self: start;
+    padding: 8px 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--viewer-surface);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 8%);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover { background: var(--viewer-hover); }
+}
+
+input[type='text']:focus-visible, textarea:focus-visible, button:focus-visible {
+    outline: 2px solid var(--viewer-focus);
+    outline-offset: 2px;
+}

@@ -1,0 +1,111 @@
+<ng-container [ngTemplateOutlet]="render" [ngTemplateOutletContext]="{ $implicit: tokens() }" />
+
+<ng-template #render let-items>
+    @for (item of items; track item) {
+        <ng-template #children>
+            <ng-container [ngTemplateOutlet]="render" [ngTemplateOutletContext]="{ $implicit: item.tokens }" />
+        </ng-template>
+        @switch (item.type) {
+            @case ('heading') {
+                <div class="heading" role="heading" [attr.aria-level]="item.depth"><ng-container *ngTemplateOutlet="children" /></div>
+            }
+            @case ('paragraph') { <p><ng-container *ngTemplateOutlet="children" /></p> }
+            @case ('strong') { <strong><ng-container *ngTemplateOutlet="children" /></strong> }
+            @case ('em') { <em><ng-container *ngTemplateOutlet="children" /></em> }
+            @case ('del') { <del><ng-container *ngTemplateOutlet="children" /></del> }
+            @case ('highlight') { <mark><ng-container *ngTemplateOutlet="children" /></mark> }
+            @case ('sup') { <sup><ng-container *ngTemplateOutlet="children" /></sup> }
+            @case ('sub') { <sub><ng-container *ngTemplateOutlet="children" /></sub> }
+            @case ('link') {
+                <a [href]="item.href" [attr.target]="item.href.startsWith('#') ? null : '_blank'" rel="noopener noreferrer"
+                    [attr.title]="item.title"><ng-container *ngTemplateOutlet="children" /></a>
+            }
+            @case ('image') { <img [src]="item.href" [alt]="item.text" [attr.title]="item.title" loading="lazy" /> }
+            @case ('image_gallery') {
+                @if (item.images.length) {
+                    <div class="gallery">
+                        @for (image of item.images; track $index) {
+                            <div class="gallery-item">
+                                <img [src]="image.url" [alt]="image.source?.text ?? ''" loading="lazy" />
+                                @if (image.source; as source) {
+                                    <a [href]="source.href" target="_blank" rel="noopener noreferrer">{{ source.text }}</a>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            }
+            @case ('map') {
+                @if (item.data) {
+                    <figure>
+                        <figcaption>{{ item.data.title }}</figcaption>
+                        <plugin-map class="compact" [data]="item.data" />
+                    </figure>
+                } @else {
+                    <pre><code>{{ item.raw }}</code></pre>
+                }
+            }
+            @case ('hr') { <hr /> }
+            @case ('br') { <br /> }
+            @case ('blockquote') { <blockquote><ng-container *ngTemplateOutlet="children" /></blockquote> }
+            @case ('codespan') { <code>{{ item.text }}</code> }
+            @case ('code') { <pre><code>{{ item.text }}</code></pre> }
+            @case ('list') {
+                <ng-template #entries>
+                    @for (entry of item.items; track entry) {
+                        <li><ng-container [ngTemplateOutlet]="render" [ngTemplateOutletContext]="{ $implicit: entry.tokens }" /></li>
+                    }
+                </ng-template>
+                @if (item.ordered) { <ol [start]="item.start"><ng-container *ngTemplateOutlet="entries" /></ol> }
+                @else { <ul><ng-container *ngTemplateOutlet="entries" /></ul> }
+            }
+            @case ('table') {
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr>
+                            @for (cell of item.header; track cell) {
+                                <th [style.text-align]="item.align[$index]"><ng-container *ngTemplateOutlet="render; context: { $implicit: cell.tokens }" /></th>
+                            }
+                        </tr></thead>
+                        <tbody>
+                            @for (row of item.rows; track row) {
+                                <tr>
+                                    @for (cell of row; track cell) {
+                                        <td [style.text-align]="item.align[$index]"><ng-container *ngTemplateOutlet="render; context: { $implicit: cell.tokens }" /></td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            @case ('inline_math') { <math [attr.aria-label]="item.text"><ng-container *ngTemplateOutlet="formula; context: { $implicit: item.nodes }" /></math> }
+            @case ('display_math') {
+                <div class="formula"><math display="block" [attr.aria-label]="item.text"><ng-container *ngTemplateOutlet="formula; context: { $implicit: item.nodes }" /></math></div>
+            }
+            @case ('space') {}
+            @default {
+                @if (item.tokens) { <ng-container *ngTemplateOutlet="children" /> }
+                @else { {{ item.text ?? item.raw }} }
+            }
+        }
+    }
+</ng-template>
+
+<ng-template #formula let-nodes>
+    @for (node of nodes; track node) {
+        <ng-template #parts><ng-container *ngTemplateOutlet="formula; context: { $implicit: node.children }" /></ng-template>
+        @switch (node.type) {
+            @case ('row') { <math:mrow><ng-container *ngTemplateOutlet="parts" /></math:mrow> }
+            @case ('fraction') { <math:mfrac><ng-container *ngTemplateOutlet="parts" /></math:mfrac> }
+            @case ('sqrt') { <math:msqrt><ng-container *ngTemplateOutlet="parts" /></math:msqrt> }
+            @case ('superscript') { <math:msup><ng-container *ngTemplateOutlet="parts" /></math:msup> }
+            @case ('subscript') { <math:msub><ng-container *ngTemplateOutlet="parts" /></math:msub> }
+            @case ('subsuperscript') { <math:msubsup><ng-container *ngTemplateOutlet="parts" /></math:msubsup> }
+            @case ('identifier') { <math:mi>{{ node.content }}</math:mi> }
+            @case ('number') { <math:mn>{{ node.content }}</math:mn> }
+            @case ('operator') { <math:mo>{{ node.content }}</math:mo> }
+            @case ('text') { <math:mtext>{{ node.content }}</math:mtext> }
+        }
+    }
+</ng-template>

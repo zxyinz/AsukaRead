@@ -1,0 +1,33 @@
+<section [attr.aria-label]="data().title">
+    <ol [attr.aria-label]="ui('时间线事件')">
+        @for (row of rows(); track row.key) {
+            <li [class.right]="row.right" [style.--branch]="row.color">
+                <div class="graph" aria-hidden="true">
+                    <svg viewBox="0 0 60 100" preserveAspectRatio="none">
+                        @if (row.main_color) { <path d="M30 0V100" [attr.stroke]="row.main_color" /> }
+                        @for (line of row.lines; track line.id) {
+                            <path [attr.d]="line.path" [attr.stroke]="line.color" />
+                        }
+                    </svg>
+                    <span class="link" [style.left.%]="row.right ? row.x / 60 * 100 : 0"
+                        [style.right.%]="row.right ? 0 : (60 - row.x) / 60 * 100"></span>
+                    <span class="node" [style.left.%]="row.x / 60 * 100"></span>
+                </div>
+                <article>
+                    <header><strong>{{ row.event.time_label }}</strong><span>{{ row.entity.name }}</span></header>
+                    <h3>{{ row.event.title }}</h3>
+                    @if (row.event.description) { <p>{{ row.event.description }}</p> }
+                    @if (row.event.changes?.length) {
+                        <dl>
+                            @for (change of row.event.changes; track $index) {
+                                <div><dt>{{ change.property }}</dt> <dd>{{ change.value }}</dd></div>
+                            }
+                        </dl>
+                    }
+                </article>
+            </li>
+        } @empty {
+            <li class="empty">{{ ui('暂无时间记录') }}</li>
+        }
+    </ol>
+</section>

@@ -1,0 +1,21 @@
+:host { display: block; position: relative; container-type: inline-size; min-width: 0; color: var(--viewer-text); }
+.app-controls { position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 4px 4px 2px; }
+.app-controls.has-options { justify-content: flex-start; }
+.app-controls.floating { --inset: clamp(9px, 2cqw, 16px); position: absolute; top: var(--inset); left: var(--inset); max-width: calc(100% - 2 * var(--inset)); padding: 0; flex-direction: row-reverse; }
+.app-controls.floating .app-toolbar > button { width: 31px; }
+.app-controls [role="status"] { font-size: 12px; color: var(--viewer-muted); }
+.app-toolbar { display: flex; align-items: center; min-width: 0; padding: 3px; border-radius: 20px; background: #fff; color: #202124; box-shadow: 0 2px 8px rgb(0 0 0 / 12%); }
+.app-toolbar button { display: grid; flex: none; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; color: inherit; background: transparent; cursor: pointer; }
+.app-toolbar button:hover:not(:disabled) { color: var(--viewer-focus); }
+.app-toolbar button:disabled { color: var(--viewer-disabled); cursor: default; }
+.app-toolbar button:focus-visible { outline: 2px solid var(--viewer-focus); outline-offset: 2px; }
+.toolbar-divider { flex: 0 0 1px; height: 18px; margin: 0 5px; background: #dce2e6; }
+.toolbar-options { position: relative; display: flex; align-items: center; min-width: 0; gap: 2px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 17px; }
+.toolbar-options::-webkit-scrollbar { display: none; }
+.toolbar-options button { width: auto; height: 32px; padding: 0 9px; border-radius: 16px; font: 13px/1.4 system-ui, sans-serif; white-space: nowrap; }
+.toolbar-options button[aria-pressed='true'] { color: var(--viewer-focus, #146397); background: color-mix(in srgb, currentColor 9%, white); font-weight: 600; }
+.toolbar-options button:focus-visible { outline-offset: -2px; }
+.app-stage { position: relative; min-height: 160px; overflow: hidden; }
+.app-stage.scene { border-radius: 16px; }
+.frame-host { height: 100%; }
+.app-error { position: absolute; inset: auto 10px 10px; max-height: 50%; margin: 0; padding: 8px 0; overflow: auto; color: #a03a30; background: var(--viewer-surface); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }

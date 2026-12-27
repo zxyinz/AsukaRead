@@ -1,0 +1,48 @@
+<div class="map-frame" [attr.aria-label]="data().title" [attr.aria-busy]="loading()">
+    <div #canvas class="map-canvas" (click)="layer_menu_open.set(false)"></div>
+    @if (!loading() && !error()) {
+        <div class="map-toolbar" (keydown.escape)="layer_menu_open.set(false)">
+            <button class="map-tool" type="button" [title]="ui('放大')" [attr.aria-label]="ui('放大')" (click)="Zoom(1)">
+                <icon [size]="20" color="currentColor" aria-hidden="true">add</icon>
+            </button>
+            <button class="map-tool" type="button" [title]="ui('缩小')" [attr.aria-label]="ui('缩小')" (click)="Zoom(-1)">
+                <icon [size]="20" color="currentColor" aria-hidden="true">remove</icon>
+            </button>
+            <button class="map-tool" type="button" [title]="ui('重置视图')" [attr.aria-label]="ui('重置视图')" (click)="ResetView()">
+                <icon [size]="20" color="currentColor" aria-hidden="true">restart_alt</icon>
+            </button>
+            <button class="map-tool" type="button" [title]="ui('图层')" [attr.aria-label]="ui('图层')"
+                [attr.aria-expanded]="layer_menu_open()" (click)="layer_menu_open.set(!layer_menu_open())">
+                <icon [size]="20" color="currentColor" aria-hidden="true">layers</icon>
+            </button>
+            @if (layer_menu_open()) {
+                <div class="map-layers plugin-card" role="group" [attr.aria-label]="ui('图层')">
+                    @for (layer of layers; track layer.id) {
+                        <button type="button" [attr.aria-pressed]="map_type() === layer.id" (click)="SelectLayer(layer.id)">
+                            <icon [size]="18" color="currentColor" aria-hidden="true">{{ layer.icon }}</icon>
+                            {{ ui(layer.label) }}
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+        @if (selected_location(); as location) {
+            <section class="location-detail plugin-card" aria-live="polite">
+                <header>
+                    <h3>{{ location.label }}</h3>
+                    <button type="button" [title]="ui('关闭')" [attr.aria-label]="ui('关闭')" (click)="selected_id.set(undefined)">
+                        <icon [size]="18" color="currentColor" aria-hidden="true">close</icon>
+                    </button>
+                </header>
+                @if (location.description) { <p>{{ location.description }}</p> }
+            </section>
+        }
+    }
+    @if (loading()) { <div class="map-status" role="status">{{ ui('地图加载中…') }}</div> }
+    @if (error()) {
+        <div class="map-status map-error" role="status">
+            <p>{{ ui(error()) }}</p>
+            <button type="button" (click)="Retry()">{{ ui('重试') }}</button>
+        </div>
+    }
+</div>

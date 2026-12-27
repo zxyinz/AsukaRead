@@ -1,0 +1,31 @@
+<div class="app-controls" [class.floating]="data().use_three" [class.has-options]="toolbar_options().length">
+    @if (is_loading()) { <span role="status">{{ ui('正在加载应用…') }}</span> }
+    <div class="app-toolbar">
+        @let playback_label = ui(is_running() ? '暂停' : '播放');
+        <button type="button" [disabled]="is_loading() || !!error()" [title]="playback_label"
+            [attr.aria-label]="playback_label" (click)="TogglePlayback()">
+            <icon [size]="20" color="currentColor" aria-hidden="true">{{ is_running() ? 'pause' : 'play_arrow' }}</icon>
+        </button>
+        <button type="button" [title]="ui('重新运行')" [attr.aria-label]="ui('重新运行')" (click)="Restart()">
+            <icon [size]="20" color="currentColor" aria-hidden="true">replay</icon>
+        </button>
+        @if (toolbar_options().length) {
+            <span class="toolbar-divider" aria-hidden="true"></span>
+            <div #options class="toolbar-options" (wheel)="ScrollOptions($event)" (scroll)="PositionPanel()">
+                @for (item of toolbar_options(); track item.id; let index = $index) {
+                    @if (index && item.group !== toolbar_options()[index - 1].group) {
+                        <span class="toolbar-divider" aria-hidden="true"></span>
+                    }
+                    <button type="button" [attr.aria-pressed]="item.pressed"
+                        [disabled]="item.disabled || is_loading() || !!error()" (click)="SelectOption(item)">
+                        {{ item.label }}
+                    </button>
+                }
+            </div>
+        }
+    </div>
+</div>
+<div class="app-stage" [class.scene]="data().use_three" [style.height.px]="data().height ?? 360">
+    <div #frame_host class="frame-host"></div>
+    @if (error()) { <p class="app-error" role="alert">{{ error() }}</p> }
+</div>
