@@ -13,3 +13,4 @@ read/out-tsc/
 read/.editorconfig
 read/.prettierrc
 read/src/guideline.md
+read/src/key.ts
