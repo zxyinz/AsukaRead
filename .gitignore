@@ -1,0 +1,12 @@
+# 编辑器配置
+read/.vscode/
+
+# 项目依赖
+read/node_modules/
+
+# Angular 缓存
+read/.angular/
+
+# 构建与编译输出
+read/dist/
+read/out-tsc/
