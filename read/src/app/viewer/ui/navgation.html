@@ -1,0 +1,53 @@
+<nav class="nav-bar" [attr.aria-label]="aria_label" [attr.aria-disabled]="disabled ? 'true' : null">
+    @if (icon || title) {
+    <div class="nav-bar-header" [attr.title]="title || null">
+        <span class="nav-item-icon" aria-hidden="true">
+            <icon [name]="icon" [size]="22" color="currentColor">{{ icon }}</icon>
+        </span>
+        <span class="nav-header-title" [attr.aria-hidden]="!expanded">{{ title }}</span>
+    </div>
+    }
+    <ng-content select="[nav-action]" />
+    <div class="nav-bar-top" role="group" [attr.aria-label]="ui('快捷入口')">
+        @for (item of top_items; track item.id) {
+        <button class="nav-item" type="button" [class.active]="item.selectable !== false && active_item_id === item.id"
+            [attr.data-nav-item-id]="item.id" [attr.aria-label]="ui(item.name)" [attr.title]="Tooltip(item)"
+            [attr.aria-description]="Description(item)"
+            [attr.aria-pressed]="item.selectable === false ? null : active_item_id === item.id"
+            [disabled]="disabled || item.disabled" (click)="Activate(item)">
+            <span class="nav-item-icon" aria-hidden="true">
+                <icon [name]="item.icon" [size]="22" color="currentColor">{{ item.icon }}</icon>
+            </span>
+            <span class="nav-item-copy" aria-hidden="true">
+                <span class="nav-item-title">{{ ui(item.name) }}</span>
+                @if (item.subtitle) { <span class="nav-item-subtitle">{{ item.subtitle }}</span> }
+            </span>
+            @if (item.badge !== undefined && item.badge !== '') {
+            <span class="nav-item-badge" aria-hidden="true">{{ item.badge }}</span>
+            }
+        </button>
+        }
+    </div>
+    @if (bottom_items.length) {
+    <div class="nav-bar-bottom" role="group" [attr.aria-label]="ui('系统操作')">
+        @for (item of bottom_items; track item.id) {
+        <button class="nav-item" type="button" [class.active]="item.selectable !== false && active_item_id === item.id"
+            [attr.data-nav-item-id]="item.id" [attr.aria-label]="ui(item.name)" [attr.title]="Tooltip(item)"
+            [attr.aria-description]="Description(item)"
+            [attr.aria-pressed]="item.selectable === false ? null : active_item_id === item.id"
+            [disabled]="disabled || item.disabled" (click)="Activate(item)">
+            <span class="nav-item-icon" aria-hidden="true">
+                <icon [name]="item.icon" [size]="22" color="currentColor">{{ item.icon }}</icon>
+            </span>
+            <span class="nav-item-copy" aria-hidden="true">
+                <span class="nav-item-title">{{ ui(item.name) }}</span>
+                @if (item.subtitle) { <span class="nav-item-subtitle">{{ item.subtitle }}</span> }
+            </span>
+            @if (item.badge !== undefined && item.badge !== '') {
+            <span class="nav-item-badge" aria-hidden="true">{{ item.badge }}</span>
+            }
+        </button>
+        }
+    </div>
+    }
+</nav>

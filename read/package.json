@@ -1,0 +1,33 @@
+{
+  "name": "asuka-read",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --host 127.0.0.1",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "check": "ngc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.worker.json"
+  },
+  "private": true,
+  "packageManager": "npm@11.19.0",
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "d3-force": "^3.0.0",
+    "marked": "^15.0.12",
+    "pdfjs-dist": "^6.5.438",
+    "rxjs": "~7.8.0",
+    "three": "^0.188.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.20",
+    "@angular/cli": "^21.2.20",
+    "@angular/compiler-cli": "^21.2.0",
+    "@types/d3-force": "^3.0.10",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.2"
+  }
+}

@@ -1,0 +1,218 @@
+:host {
+    display: block;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: var(--nav-bar-lite-width, 56px);
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    color: var(--viewer-text, #202124);
+    background: var(--viewer-surface-alt, #fafafa);
+    border-right: 1px solid var(--viewer-border-subtle, #edf0f2);
+    transition: width 200ms ease;
+}
+
+:host(.expanded) {
+    width: var(--nav-bar-full-width, 224px);
+}
+
+:host(.floating) {
+    display: flex;
+    flex-direction: column;
+
+    .nav-bar { height: auto; max-height: 100%; padding: 8px 7px; }
+    .nav-bar-top { flex: 0 1 auto; gap: 6px; }
+    .nav-item { height: 40px; border-radius: 12px; }
+    .nav-item.active::before { display: none; }
+}
+
+.nav-bar {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 8px 7px;
+    font: inherit;
+}
+
+.nav-bar-header,
+.nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    min-width: 0;
+    padding: 0;
+    white-space: nowrap;
+}
+
+.nav-bar-header {
+    margin-bottom: 8px;
+    color: var(--viewer-text-secondary, #5f6368);
+}
+
+.nav-header-title {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-bar-top {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.nav-bar-top::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-bar-bottom {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--viewer-border-subtle, #edf0f2);
+}
+
+.nav-item {
+    border: 0;
+    border-radius: 9px;
+    color: var(--viewer-text-secondary, #5f6368);
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color 150ms ease, background-color 150ms ease;
+
+    &:hover:not(:disabled) {
+        color: var(--viewer-text, #202124);
+        background: var(--viewer-hover, #f1f3f4);
+    }
+
+    &.active {
+        color: var(--viewer-text, #202124);
+        background: var(--viewer-selected, #e8eaed);
+    }
+
+    &.active::before {
+        content: '';
+        position: absolute;
+        top: 12px;
+        bottom: 12px;
+        left: 0;
+        width: 3px;
+        border-radius: 3px;
+        background: var(--viewer-accent, #5f6368);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--viewer-focus, #5f6368);
+        outline-offset: -2px;
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
+}
+
+.nav-item-icon {
+    display: grid;
+    flex: 0 0 40px;
+    place-items: center;
+    width: 40px;
+}
+
+.nav-item-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding-right: 10px;
+    text-align: left;
+}
+
+.nav-item-title,
+.nav-item-subtitle,
+.nav-header-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nav-item-title {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+}
+
+.nav-item-subtitle {
+    color: var(--viewer-muted, #777d83);
+    font-size: 11px;
+    line-height: 15px;
+}
+
+.nav-item-copy,
+.nav-header-title {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 150ms ease, transform 200ms ease, visibility 200ms;
+}
+
+:host(.expanded) .nav-item-copy,
+:host(.expanded) .nav-header-title {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.nav-item-badge {
+    position: absolute;
+    top: 3px;
+    right: 1px;
+    box-sizing: border-box;
+    max-width: 30px;
+    min-width: 16px;
+    padding: 0 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    color: var(--viewer-surface, #fff);
+    background: var(--viewer-text-secondary, #5f6368);
+    font-size: 10px;
+    line-height: 16px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:host(.expanded) .nav-item-badge {
+    position: static;
+    flex: 0 0 auto;
+    max-width: 64px;
+    margin-right: 10px;
+    padding-inline: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    :host,
+    .nav-item,
+    .nav-item-copy,
+    .nav-header-title {
+        transition: none;
+    }
+}

@@ -1,0 +1,40 @@
+<aside class="task-panel" [attr.aria-label]="article().name + ' · ' + ui('任务')">
+    <header class="task-panel-header">
+        <h2>{{ ui('任务') }} ({{ tasks().length }})</h2>
+        <button type="button" class="copy-button" (click)="CopyTasks()">
+            <icon [size]="16" color="currentColor" aria-hidden="true">content_copy</icon>
+            {{ ui('复制全部') }}
+        </button>
+        <button type="button" class="close-button" [attr.aria-label]="ui('关闭')" [title]="ui('关闭')" (click)="closed.emit()">
+            <icon [size]="18" color="currentColor" aria-hidden="true">close</icon>
+        </button>
+    </header>
+    <p class="copy-notice" role="status">{{ ui(copy_notice()) }}</p>
+    @if (tasks().length) {
+        <nav class="task-picker" [attr.aria-label]="ui('任务')">
+            @for (task of tasks(); track task.id) {
+                <button #pill type="button" [attr.aria-pressed]="selected_task() === task"
+                    (click)="SelectTask(task.id, pill)">
+                    {{ task.data?.title ?? ui(registry.plugins().get(task.plugin_name)?.skill?.name ?? task.plugin_name) }}
+                </button>
+            }
+        </nav>
+    }
+    @for (task of tasks(); track task.id) {
+        @if (selected_task() === task) {
+            <section class="task-panel-content">
+                <h3>{{ task.data?.title ?? ui(registry.plugins().get(task.plugin_name)?.skill?.name ?? task.plugin_name) }}</h3>
+                <h4>{{ ui('任务要求') }}</h4>
+                <p class="requirement">{{ task.requirement }}</p>
+                <h4>{{ ui('插件预览') }}</h4>
+                @if (task.data !== undefined) {
+                    <plugin-renderer [article_id]="article().id" [task_id]="task.id" />
+                } @else {
+                    <p class="empty-state" role="status">{{ ui('等待生成插件内容') }}</p>
+                }
+            </section>
+        }
+    } @empty {
+        <p class="task-panel-content empty-state">{{ ui('暂无任务。') }}</p>
+    }
+</aside>

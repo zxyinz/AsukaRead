@@ -1,0 +1,77 @@
+<aside class="triple-panel" [attr.aria-label]="article().name + ' · ' + ui(embedded_graph() ? '图谱' : '实时三元组')">
+    <header class="triple-panel-header">
+        <h2>{{ article().name }}</h2>
+        @if (!embedded_graph()) {
+            <button type="button" class="graph-toggle" [attr.aria-pressed]="is_graph_enabled()"
+                (click)="is_graph_enabled.set(!is_graph_enabled())">{{ ui('图谱') }}</button>
+        }
+        <button type="button" class="copy-button" [title]="ui('复制全部三元组')"
+            [attr.aria-label]="ui('复制全部三元组')" [disabled]="!all_triples().length" (click)="CopyTriples()">
+            <icon [size]="16" color="currentColor" aria-hidden="true">content_copy</icon>
+        </button>
+        <button type="button" class="close-button" [attr.aria-label]="ui('关闭')" [title]="ui('关闭')" (click)="closed.emit()">
+            <icon [size]="18" color="currentColor" aria-hidden="true">close</icon>
+        </button>
+        <section-range [(first)]="first_section" [last]="last_section()" [count]="section_count()"
+            (lastChange)="selected_end.set($event)" />
+    </header>
+    <nav class="entity-type-tabs" [attr.aria-label]="ui('实体类型')">
+        <button type="button" [attr.aria-pressed]="selected_type() === undefined" (click)="selected_type.set(undefined)">{{ ui('全部') }}</button>
+        @for (type of type_options(); track type) {
+            <button type="button" [attr.aria-pressed]="selected_type() === type" (click)="selected_type.set(type)">{{ ui(type) }}</button>
+        }
+    </nav>
+    <p class="copy-notice" role="status">{{ ui(copy_notice()) }}</p>
+    @if (embedded_graph() || is_graph_enabled()) {
+        <div class="graph-stage">
+            <triple-graph [entities]="entities()" [selectable]="embedded_graph()" (entity_selected)="selected_subject.set($event)" />
+            @if (embedded_graph()) {
+                @if (selected_entity(); as entity) {
+                    <section class="graph-entity-panel" role="region" [attr.aria-label]="entity.name"
+                        animate.enter="entity-panel-enter" animate.leave="entity-panel-leave">
+                        <header class="graph-entity-header">
+                            <div><h3>{{ entity.name }}</h3>
+                                @if (entity.type) { <span class="entity-type">{{ ui(entity.type) }}</span> }
+                            </div>
+                            <button type="button" class="close-button" [attr.aria-label]="ui('关闭')" [title]="ui('关闭')"
+                                (click)="selected_subject.set(undefined)">
+                                <icon [size]="18" color="currentColor" aria-hidden="true">close</icon>
+                            </button>
+                        </header>
+                        @for (property of entity.properties; track property[0]) {
+                            <section class="graph-entity-property">
+                                @if (property[0] !== description_predicate) { <h4>{{ ui(property[0]) }}</h4> }
+                                @for (triple of property[1]; track triple) {
+                                    <button type="button" class="graph-fact" (click)="FollowFact(triple)">{{ triple.object }}</button>
+                                }
+                            </section>
+                        }
+                    </section>
+                }
+            }
+        </div>
+    } @else {
+    <div class="triple-panel-content">
+        @for (entity of entities(); track entity.subject) {
+            <section class="triple-entity">
+                <header class="entity-heading">
+                    <h3>{{ entity.name }}</h3>
+                    @if (entity.type) { <span class="entity-type">{{ ui(entity.type) }}</span> }
+                </header>
+                @for (property of entity.properties; track property[0]) {
+                    @for (triple of property[1]; track triple; let first = $first) {
+                        <article class="triple-row">
+                            @if (first) { <span class="predicate">{{ property[0] }}</span> }
+                            @else { <span></span> }
+                            <span class="triple-object">{{ triple.object }}</span>
+                            <span class="operation" [attr.data-operation]="triple.metadata.op">{{ ui(operation_labels[triple.metadata.op]) }}</span>
+                        </article>
+                    }
+                }
+            </section>
+        } @empty {
+            <p class="empty-state">{{ ui('当前范围暂无三元组。') }}</p>
+        }
+    </div>
+    }
+</aside>

@@ -1,0 +1,13 @@
+@use './app/viewer/ui/viewer-colors' as viewer_colors;
+
+:root { @include viewer_colors.Neutral; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--viewer-surface);
+}
+
+body { font-family: system-ui, sans-serif; }

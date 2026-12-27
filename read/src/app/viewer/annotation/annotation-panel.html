@@ -1,0 +1,51 @@
+@let state = panel_state;
+@let updating = state.updating || annotations.classifying();
+<header class="annotation-header">
+    <h2>{{ annotation_label }}</h2>
+    <div class="annotation-actions">
+        <button type="button" class="icon-button" [attr.aria-label]="ui('关闭批注')" [title]="ui('关闭批注')" (click)="closed.emit()">
+            <icon [size]="17" color="currentColor" aria-hidden="true">close</icon>
+        </button>
+    </div>
+</header>
+<div class="annotation-content">
+    <section class="annotation-section" [attr.aria-label]="annotation_label + (' ' + ui('批注'))"
+        [attr.aria-busy]="updating">
+        @if (annotations.classifying()) {
+            <p class="annotation-status" role="status">{{ ui('正在分类文档…') }}</p>
+        } @else if (document_label) {
+            <p class="annotation-status">{{ document_label }}</p>
+        }
+        @if (state.error) {
+            <p class="annotation-error" role="alert">{{ state.error }}</p>
+        }
+        <div class="annotation-list">
+            @for (annotation of visible_annotations; track annotation.subject) {
+                <article class="annotation-card" [attr.data-annotation-id]="annotation.subject"
+                    [annotationMotion]="annotation.name + (annotation.properties | json)"
+                    animate.enter="annotation-card-enter" animate.leave="annotation-card-leave">
+                    <div class="annotation-card-body">
+                        <h3><button type="button" class="annotation-title" [title]="ui('跳转到原文')"
+                            (click)="locationSelected.emit(annotation.location)">{{ annotation.name }}</button></h3>
+                        @for (property of PropertyEntries(annotation.properties); track property[0]) {
+                            @if (property[0] === description_predicate) {
+                                @for (value of property[1]; track $index) {
+                                    <p class="annotation-analysis">{{ value }}</p>
+                                }
+                            } @else {
+                                <div class="annotation-property">
+                                    <span class="annotation-property-name">{{ ui(property[0]) }}</span>
+                                    <div class="annotation-property-values">
+                                        @for (value of property[1]; track $index) {
+                                            <p>{{ value }}</p>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+</div>

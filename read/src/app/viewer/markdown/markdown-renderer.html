@@ -1,0 +1,73 @@
+<article class="markdown-content"
+  [style.color]="theme.color" [style.--heading-color]="theme.heading_color"
+  [style.--highlight-color]="theme.highlight_color" [style.--highlight-background]="theme.highlight_background"
+  [style.--link-color]="theme.link_color" [style.--inline-code-color]="theme.inline_code_color"
+  [style.--inline-code-background]="theme.inline_code_background" [style.--code-color]="theme.code_color"
+  [style.--code-background]="theme.code_background" [style.--code-font]="theme.code_font_family"
+  [style.--quote-border]="theme.quote_border_color" [style.--table-border]="theme.table_border_color"
+  [style.--divider-color]="theme.divider_color">
+  <ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: elements }" />
+</article>
+
+<ng-template #render_elements let-elements>
+  @for (element of elements; track element) {
+    @switch (element.type) {
+      @case ('H1') { <h1 [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></h1> }
+      @case ('H2') { <h2 [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></h2> }
+      @case ('H3') { <h3 [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></h3> }
+      @case ('H4') { <h4 [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></h4> }
+      @case ('H5') { <h5 [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></h5> }
+      @case ('H6') { <h6 [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></h6> }
+      @case ('paragraph') { <p [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></p> }
+      @case ('text') { <span [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end">{{ element.content }}</span> }
+      @case ('bold') { <strong [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></strong> }
+      @case ('italic') { <em [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></em> }
+      @case ('strikethrough') { <del [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></del> }
+      @case ('highlight') { <mark [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></mark> }
+      @case ('url') {
+        <a [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end" [href]="element.attributes.href" [attr.target]="element.attributes.href?.startsWith('#') ? null : '_blank'" rel="noopener noreferrer"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></a>
+      }
+      @case ('image') { <img [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end" [src]="element.attributes.source" [alt]="element.attributes.alternative ?? ''" loading="lazy" /> }
+      @case ('inline_code') { <code class="inline-code" [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end">{{ element.content }}</code> }
+      @case ('code_block') {
+        <figure class="code-block">
+          @if (element.attributes.language) { <figcaption>{{ element.attributes.language }}</figcaption> }
+          <pre><code [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end">@for (token of element.code_tokens; track $index) {<span class="code-token" [attr.data-token]="token.type" [style.color]="theme.GetCodeTokenColor(token.type)">{{ token.content }}</span>}</code></pre>
+        </figure>
+      }
+      @case ('inline_math') { <math [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end" [attr.aria-label]="element.content"><ng-container [ngTemplateOutlet]="render_math" [ngTemplateOutletContext]="{ $implicit: GetMathNodes(element) }" /></math> }
+      @case ('math_block') { <div class="math-block"><math display="block" [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end" [attr.aria-label]="element.content"><ng-container [ngTemplateOutlet]="render_math" [ngTemplateOutletContext]="{ $implicit: GetMathNodes(element) }" /></math></div> }
+      @case ('blockquote') { <blockquote [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></blockquote> }
+      @case ('unordered_list') { <ul [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></ul> }
+      @case ('ordered_list') { <ol [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end" [attr.start]="element.attributes.start ?? 1"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></ol> }
+      @case ('list_item') { <li [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></li> }
+      @case ('table') { <div class="table-scroll"><table><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></table></div> }
+      @case ('table_head') { <thead><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></thead> }
+      @case ('table_body') { <tbody><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></tbody> }
+      @case ('table_row') { <tr><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></tr> }
+      @case ('table_header') { <th [attr.colspan]="element.attributes.colspan ?? null" [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end" scope="col" [style.text-align]="element.attributes.align === 'default' ? null : element.attributes.align"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></th> }
+      @case ('table_cell') { <td [attr.colspan]="element.attributes.colspan ?? null" [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end" [style.text-align]="element.attributes.align === 'default' ? null : element.attributes.align"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></td> }
+      @case ('superscript') { <sup [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></sup> }
+      @case ('subscript') { <sub [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end"><ng-container [ngTemplateOutlet]="render_elements" [ngTemplateOutletContext]="{ $implicit: element.childs }" /></sub> }
+      @case ('horizontal_rule') { <hr [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end" /> }
+      @case ('line_break') { <br [attr.data-source-start]="element.source_ranges[0]?.start" [attr.data-source-end]="element.source_ranges[element.source_ranges.length - 1]?.end" /> }
+    }
+  }
+</ng-template>
+
+<ng-template #render_math let-nodes>
+  @for (node of nodes; track node) {
+    @switch (node.type) {
+      @case ('row') { <math:mrow><ng-container [ngTemplateOutlet]="render_math" [ngTemplateOutletContext]="{ $implicit: node.children }" /></math:mrow> }
+      @case ('identifier') { <math:mi>{{ node.content }}</math:mi> }
+      @case ('number') { <math:mn>{{ node.content }}</math:mn> }
+      @case ('operator') { <math:mo>{{ node.content }}</math:mo> }
+      @case ('text') { <math:mtext>{{ node.content }}</math:mtext> }
+      @case ('fraction') { <math:mfrac><ng-container [ngTemplateOutlet]="render_math" [ngTemplateOutletContext]="{ $implicit: node.children }" /></math:mfrac> }
+      @case ('sqrt') { <math:msqrt><ng-container [ngTemplateOutlet]="render_math" [ngTemplateOutletContext]="{ $implicit: node.children }" /></math:msqrt> }
+      @case ('superscript') { <math:msup><ng-container [ngTemplateOutlet]="render_math" [ngTemplateOutletContext]="{ $implicit: node.children }" /></math:msup> }
+      @case ('subscript') { <math:msub><ng-container [ngTemplateOutlet]="render_math" [ngTemplateOutletContext]="{ $implicit: node.children }" /></math:msub> }
+      @case ('subsuperscript') { <math:msubsup><ng-container [ngTemplateOutlet]="render_math" [ngTemplateOutletContext]="{ $implicit: node.children }" /></math:msubsup> }
+    }
+  }
+</ng-template>

@@ -28,7 +28,7 @@ const max_text_characters = 5_000_000;
 const max_epub_bytes = 50 * 1024 * 1024;
 const empty_article: Article = { id: 'empty-library', name: '', format: 'text', sections: [] };
 const builtin_articles = [
-    { file_name: '三国演义.txt', document_type: DocumentType.NOVEL, annotation_file: undefined, task_file: undefined },
+    { file_name: '三国演义.txt', document_type: DocumentType.NOVEL, annotation_file: '三国演义.triple.json', task_file: undefined },
     { file_name: 'Attention Is All You Need (NLP Transformer).pdf', document_type: DocumentType.PAPER, annotation_file: 'Attention Is All You Need (NLP Transformer).triple.json', task_file: 'Attention Is All You Need (NLP Transformer).task.json', recommendations: paper_recommendations },
     { file_name: '综合测试教材.pdf', document_type: DocumentType.TEXTBOOK, annotation_file: '综合测试教材.triple.json', task_file: '综合测试教材.task.json' },
 ];
@@ -105,6 +105,16 @@ export class ArticleSession implements OnDestroy {
             const built = await BuildArticle({ format: 'text', text: new TextDecoder().decode(bytes), file_name });
             if (!built.ok) { return built; }
             if (file_name === '三国演义.txt') { PreprocessThreeKingdoms(built.value); }
+            if (annotation_file) {
+                const annotations = await this.LoadBuiltinAnnotations(annotation_file, built.value, task_file);
+                if (!annotations.ok) {
+                    this.StoreArticle(built.value, undefined, false, initial_annotations, file_name);
+                    return annotations;
+                }
+                return this.StoreArticle(built.value, undefined, false, {
+                    ...annotations.value, is_pre_generated: true, document_type, recommendations,
+                }, file_name);
+            }
             return this.StoreArticle(built.value, undefined, false, initial_annotations, file_name);
         }
         if (file_name.endsWith('.pdf')) {

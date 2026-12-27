@@ -1,0 +1,417 @@
+<section class="article-viewer" [attr.aria-label]="title || ui('文章阅读器')"
+    (keydown.escape)="ClosePanels($event)" (dragenter)="DragEnter($event)" (dragover)="DragOver($event)"
+    (dragleave)="DragLeave($event)" (drop)="DropArticle($event)">
+    <input #pdf_input class="pdf-input" type="file" accept=".txt,.text,.md,.markdown,.mdown,.mkd,.pdf,.epub,text/plain,text/markdown,application/pdf,application/epub+zip" [attr.aria-label]="ui('选择文章')" (change)="ChooseArticle($event)" />
+    @if (drag_depth > 0) {
+        <div class="pdf-drop-overlay" aria-hidden="true">
+            <icon [size]="36" color="var(--viewer-muted)">upload_file</icon>
+            <p>{{ ui('拖入文本、Markdown、PDF 或 EPUB 文件以阅读') }}</p>
+        </div>
+    }
+    @if (import_error) {
+        <p class="import-feedback import-failed" role="alert">
+            {{ ui(import_error) }}
+        </p>
+    }
+    <nav-bar #contents_toggle class="reader-rail contents-rail" mode="lite" [top_items]="contents_navigation"
+        [bottom_items]="file_navigation" [active_item_id]="reading_state.system_config_open ? 'system-config' : reading_state.library_open || reading_state.agent_debugger_open ? 'library' : reading_state.contents_open ? 'contents' : undefined"
+        [aria_label]="ui('阅读器导航')" (itemSelected)="SelectLeftNavigation($event, pdf_input)" />
+
+    @if (reading_state.library_open) {
+        <main class="library-view" [id]="library_id" [attr.aria-label]="ui('书库')" tabindex="-1">
+            <ul class="library-list">
+                @for (entry of library_entries; track entry.id) {
+                    @if (entry.loading; as item) {
+                        <li class="library-entry library-loading" aria-busy="true">
+                            <div class="library-cover-area">
+                                <span class="library-book" aria-hidden="true">
+                                    <span class="library-cover-heading"><span class="library-cover-title">{{ item.file_name }}</span></span>
+                                </span>
+                            </div>
+                            <div class="library-caption">
+                                <span class="library-article-title">{{ item.file_name }}</span>
+                                <span class="library-article-details" role="status">{{ ui(item.parsing ? '正在解析…' : '加载中…') }}</span>
+                            </div>
+                        </li>
+                    } @else if (entry.article; as article) {
+                        @let analysis = annotation_session.Metadata(article);
+                        <li class="library-entry" [class.selected]="article.id === current_article_id" [attr.data-format]="article.format">
+                            <div class="library-cover-area">
+                                <button type="button" class="library-link" [class.selected]="article.id === current_article_id"
+                                    [attr.aria-current]="article.id === current_article_id ? 'true' : null" [title]="article.name"
+                                    (click)="OpenLibraryArticle(article)">
+                                    <span class="library-book" [class.has-cover]="!!article.cover?.url" [class.pdf-cover]="!!article.pdf" aria-hidden="true">
+                                        @if (article.cover?.url; as cover_url) {
+                                            <img class="library-cover-image" [src]="cover_url" alt="" loading="lazy" decoding="async" />
+                                        } @else {
+                                            <span class="library-cover-format">{{ article.format === 'text' ? ui('文本') : article.format === 'markdown' ? 'Markdown' : article.format.toUpperCase() }}</span>
+                                            <span class="library-cover-heading">
+                                                <span class="library-cover-title">{{ article.name }}</span>
+                                                @if (article.author) { <span class="library-cover-author">{{ article.author }}</span> }
+                                            </span>
+                                            <span class="library-cover-imprint"><icon [size]="18" color="currentColor">menu_book</icon></span>
+                                        }
+                                        @if (article.id === current_article_id) { <span class="library-bookmark"></span> }
+                                    </span>
+                                </button>
+                                <div class="library-analysis-actions" role="group" [attr.aria-label]="article.name + ' · ' + ui('书籍操作')">
+                                    <button type="button" class="library-analyze-button" [class.pause]="analysis.is_running"
+                                        [disabled]="!analysis.has_content || analysis.status === analysis_status.COMPLETED"
+                                        [attr.aria-label]="ui(analysis_action_labels[analysis.status]) + ' · ' + article.name"
+                                        [title]="ui(analysis_action_labels[analysis.status])"
+                                        (click)="AnalyzeLibraryArticle(article)">
+                                        @if (analysis.is_running) {
+                                            <svg class="library-analysis-ring" [class.indeterminate]="analysis.status === analysis_status.CLASSIFYING"
+                                                viewBox="0 0 32 32" aria-hidden="true">
+                                                <circle class="ring-track" cx="16" cy="16" r="13" />
+                                                <circle class="ring-progress" cx="16" cy="16" r="13" pathLength="100"
+                                                    [attr.stroke-dasharray]="analysis.progress + ' 100'" />
+                                            </svg>
+                                        }
+                                        <icon [size]="18" color="currentColor" aria-hidden="true">{{ analysis.is_running ? 'stop' : analysis.status === analysis_status.COMPLETED ? 'check' : 'play_arrow' }}</icon>
+                                    </button>
+                                    @if (HasLibraryAnalysisData(article)) {
+                                        <button type="button" class="library-reset-button" [attr.aria-label]="ui('重置三元组') + ' · ' + article.name"
+                                            [title]="ui('重置三元组')" (click)="ResetLibraryTriples(article)">
+                                            <icon [size]="17" color="currentColor" aria-hidden="true">restart_alt</icon>
+                                        </button>
+                                    }
+                                    <button type="button" class="library-delete-button" [attr.aria-label]="(ui('删除') + ' ') + article.name"
+                                        [attr.title]="(ui('删除') + ' ') + article.name" (click)="DeleteLibraryArticle(article)">
+                                        <icon [size]="16" color="currentColor" aria-hidden="true">delete</icon>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="library-caption">
+                                <button type="button" class="library-article-title" (click)="OpenLibraryArticle(article)">{{ article.name }}</button>
+                                @if (article.author) { <span class="library-article-details">{{ article.author }}</span> }
+                                @if (article.id === current_article_id) { <span class="library-current-label">{{ ui('当前阅读') }}</span> }
+                            </div>
+                            <div class="library-cards">
+                                <section class="library-analysis-card" [class.is-running]="analysis.is_running" [class.has-error]="!!analysis.error"
+                                    [attr.aria-label]="article.name + ' · ' + ui('分析信息')">
+                                    <header class="library-analysis-header">
+                                        <h2>{{ ui('分析信息') }}</h2>
+                                        <span class="library-analysis-status" role="status">{{ ui(analysis_status_labels[analysis.status]) }}</span>
+                                        <span class="library-document-type" [attr.title]="ui('文档类型')">
+                                            <span>{{ ui('文档类型') }}</span>
+                                            {{ analysis.document_type ? ui(annotation_configs[analysis.document_type].label) : ui('未分类') }}
+                                        </span>
+                                    </header>
+                                    @if (analysis.processes.length) {
+                                        <div class="library-progress-label">
+                                            <span>{{ ui('已完成阶段') }}</span><span>{{ analysis.completed_processes }} / {{ analysis.processes.length }}</span>
+                                        </div>
+                                    }
+                                    @for (process of analysis.processes; track process.name) {
+                                        <div class="library-analysis-progress" [class.stage-error]="!!process.error" [attr.aria-busy]="process.updating">
+                                            <div class="library-progress-label"><span>{{ ui(process.name) }}</span><span>{{ process.progress }}%</span></div>
+                                            <progress [value]="process.progress" max="100" [attr.aria-label]="article.name + ' · ' + ui(process.name)"></progress>
+                                        </div>
+                                    }
+                                    @if (analysis.error) {
+                                        <p class="library-analysis-error" role="alert">{{ ui(analysis.error) }}</p>
+                                    }
+                                    <div class="library-analysis-tools">
+                                        <button type="button" class="library-debug-button" [attr.aria-controls]="triple_panel_id"
+                                            [attr.aria-label]="ui('三元组')" [title]="ui('三元组')"
+                                            [attr.aria-expanded]="triple_article()?.id === article.id" (click)="ToggleTriples(article)">
+                                            <icon [size]="16" color="currentColor" aria-hidden="true">hub</icon>
+                                        </button>
+                                        <button type="button" class="library-debug-button" [attr.aria-controls]="task_panel_id"
+                                            [attr.aria-label]="ui('任务')" [title]="ui('任务')"
+                                            [attr.aria-expanded]="task_article()?.id === article.id" (click)="ToggleTasks(article)">
+                                            <icon [size]="16" color="currentColor" aria-hidden="true">task_alt</icon>
+                                        </button>
+                                        <button type="button" class="library-debug-button" [attr.aria-controls]="agent_debugger_id"
+                                            [attr.aria-label]="ui('智能体调试')" [title]="ui('智能体调试')"
+                                            (click)="ToggleAgentDebugger(article)">
+                                            <icon [size]="16" color="currentColor" aria-hidden="true">bug_report</icon>
+                                        </button>
+                                    </div>
+                                </section>
+                                @let recommendations = annotation_data().get(article.id)?.recommendations ?? [];
+                                <section class="library-analysis-card" [attr.aria-label]="article.name + ' · ' + ui('推荐阅读')">
+                                    <header class="recommendation-header">
+                                        <h2>{{ ui('推荐阅读') }}</h2>
+                                        <button type="button" class="library-debug-button" (click)="Recommend(article)"
+                                            [attr.aria-label]="ui('推荐')" [title]="ui('推荐')">
+                                            <icon [size]="16" color="currentColor" aria-hidden="true">auto_awesome</icon>
+                                        </button>
+                                        <button type="button" class="library-debug-button" aria-haspopup="dialog"
+                                            [attr.aria-label]="ui('展开推荐阅读')" [title]="ui('展开推荐阅读')" (click)="panel.showModal()">
+                                            <icon [size]="16" color="currentColor" aria-hidden="true">open_in_full</icon>
+                                        </button>
+                                    </header>
+                                    <ng-template #books let-expanded="expanded">
+                                        @for (item of recommendations; track item.url) {
+                                            @let added = InLibrary(item.name);
+                                            @let adding = adding_recommendations.has(item.url);
+                                            @let label = ui(added ? '已加入书库' : adding ? '加载中…' : '加入书库');
+                                            <div class="library-recommendation">
+                                                <span class="library-book" aria-hidden="true">
+                                                    <span class="library-cover-format">PDF</span>
+                                                    <span class="library-cover-heading">
+                                                        <span class="library-cover-title">{{ item.name }}</span>
+                                                    </span>
+                                                    <span class="library-cover-imprint"><icon [size]="11" color="currentColor">menu_book</icon></span>
+                                                </span>
+                                                <a [href]="item.source_url || item.url" target="_blank" rel="noopener noreferrer">
+                                                    {{ expanded ? (item.title || item.name) : item.name }}
+                                                </a>
+                                                @if (expanded && item.byline) { <small>{{ item.byline }}</small> }
+                                                <p>{{ expanded ? (item.detail || item.description) : item.description }}</p>
+                                                <button type="button" class="library-debug-button" [disabled]="added || adding"
+                                                    [attr.aria-label]="label + ' · ' + item.name" [title]="label" (click)="AddRecommendation(item)">
+                                                    <icon [size]="16" color="currentColor" aria-hidden="true">{{ added ? 'check' : adding ? 'hourglass_empty' : 'add' }}</icon>
+                                                </button>
+                                            </div>
+                                        } @empty {
+                                            <p class="recommendation-empty">{{ ui('暂无推荐') }}</p>
+                                        }
+                                    </ng-template>
+                                    <dialog #panel class="recommendation-panel" [attr.aria-label]="ui('推荐阅读')"
+                                        (keydown.escape)="$event.stopPropagation()">
+                                        <header class="recommendation-header">
+                                            <h2>{{ ui('推荐阅读') }} · {{ article.name }}</h2>
+                                            <button type="button" class="library-debug-button" [attr.aria-label]="ui('关闭')" (click)="panel.close()">
+                                                <icon [size]="18" color="currentColor" aria-hidden="true">close</icon>
+                                            </button>
+                                        </header>
+                                        <div class="recommendation-details">
+                                            <ng-container [ngTemplateOutlet]="books" [ngTemplateOutletContext]="{ expanded: true }" />
+                                        </div>
+                                    </dialog>
+                                    <div class="recommendation-list" #list>
+                                        <ng-container [ngTemplateOutlet]="books" />
+                                    </div>
+                                    @if (recommendations.length > 1) {
+                                        <div class="recommendation-controls">
+                                            <button type="button" class="library-debug-button" [attr.aria-label]="ui('上一个')"
+                                                (click)="SlideRecommendation(list, -1)">
+                                                <icon [size]="16" color="currentColor" aria-hidden="true">chevron_left</icon>
+                                            </button>
+                                            <button type="button" class="library-debug-button" [attr.aria-label]="ui('下一个')"
+                                                (click)="SlideRecommendation(list, 1)">
+                                                <icon [size]="16" color="currentColor" aria-hidden="true">chevron_right</icon>
+                                            </button>
+                                        </div>
+                                    }
+                                </section>
+                            </div>
+                        </li>
+                    }
+                } @empty {
+                    <li class="library-empty">
+                        <icon [size]="36" color="var(--viewer-muted)" aria-hidden="true">auto_stories</icon>
+                        <h2>{{ ui('尚未加载文章') }}</h2>
+                        <p>{{ ui('打开文本、Markdown、PDF 或 EPUB 文件，将其添加到书库。') }}</p>
+                    </li>
+                }
+            </ul>
+        </main>
+    }
+
+    @if (reading_state.contents_open) {
+        <nav class="side-panel contents-panel" [id]="contents_id" [attr.aria-label]="navigation_label">
+            <header class="panel-header">
+                <h2>{{ navigation_label }}</h2>
+                <toolbar-button icon="close" [tooltip]="(ui('隐藏') + ' ') + navigation_label.toLowerCase()" [size]="17" (click)="ToggleContents()" />
+            </header>
+            <ol class="section-list">
+                @for (section of sections; track section.id) {
+                    <li>
+                        <button type="button" class="section-link" [class.selected]="section.id === selected_section?.id"
+                            [attr.aria-current]="section.id === selected_section?.id ? 'page' : null" (click)="SelectSection(section)">
+                            <span class="section-number">{{ $index + 1 }}</span>
+                            <span>{{ section.title || section_label + ' ' + ($index + 1) }}</span>
+                        </button>
+                    </li>
+                } @empty {
+                    <li class="panel-hint">{{ ui(format === 'epub' ? '暂无章节' : '暂无页面') }}</li>
+                }
+            </ol>
+        </nav>
+    }
+
+    @if (reading_state.system_config_open) {
+        <tool-settings [dialog_id]="system_config_id" (closed)="ToggleSystemConfig()" />
+    }
+
+    @defer (when reading_state.agent_debugger_open) {
+        @if (reading_state.agent_debugger_open && debugger_article) {
+            <agent-debugger [id]="agent_debugger_id" [document_id]="debugger_article.id" (closed)="ToggleAgentDebugger()" />
+        }
+    } @loading {
+        <p role="status">{{ ui('正在打开智能体调试…') }}</p>
+    }
+
+    <div class="reader-layout" [class.feedback-open]="is_question_panel_open() && is_question_feedback_visible()"
+        [style.display]="reading_state.library_open || reading_state.agent_debugger_open ? 'none' : 'flex'">
+            <div class="reading-column" [style.--reader-font-size.px]="reader_font_size">
+                <main #reading_viewport class="reading-viewport" [class.virtualized]="virtualized" [id]="reading_viewport_id" tabindex="0" [attr.aria-label]="selected_section?.title || title || ui('文章内容')" (scroll)="OnScroll()" (click)="FollowReference($event)">
+                    <article #reading_page class="reading-page" [class.pdf-view]="!!pdf_document && view_mode === 'pdf'" [class.pdf-markdown]="!!pdf_document && view_mode === 'markdown'"
+                        [class.selecting-pages]="is_selecting_pages" [style.padding-bottom.px]="is_selecting_pages ? 24 : end_clearance">
+                        @if (!pdf && (title || subtitle || author)) {
+                            <header class="article-heading">
+                                @if (title) { <h1>{{ title }}</h1> }
+                                @if (subtitle) { <p class="article-subtitle">{{ subtitle }}</p> }
+                                @if (author) { <p class="article-author">{{ author }}</p> }
+                            </header>
+                        }
+                        <div #virtual_content class="article-content" [class.virtual-content]="virtualized" [class.page-thumbnails]="is_selecting_pages">
+                        @if (virtualized && virtual_before > 0) {
+                            <div class="virtual-spacer" aria-hidden="true" [style.height.px]="virtual_before"></div>
+                        }
+                        @for (entry of visible_sections; track entry.id) {
+                            @let section = entry.section;
+                            <section #article_section class="article-section" [class.virtual-fragment]="virtualized" [id]="entry.first ? section.id : entry.id" [class.pdf-section]="!!section.pdf && !!pdf_document" [attr.data-section-uuid]="section.id"
+                                [class.range-excluded]="is_selecting_pages && (entry.index + 1 < question_first_section() || entry.index + 1 > question_last_section())"
+                                [class.range-endpoint]="is_selecting_pages && (entry.index + 1 === question_first_section() || entry.index + 1 === question_last_section())"
+                                [attr.data-virtual-index]="entry.virtual_index ?? null" [attr.data-source-start]="entry.start" [attr.data-source-end]="entry.end"
+                                [attr.aria-label]="section.title || section_label + ' ' + (entry.index + 1)">
+                                @if (section.pdf && pdf_document && (view_mode === 'pdf' || is_selecting_pages)) {
+                                    <article-pdf-page [document]="pdf_document" [page]="section.pdf.page"
+                                        [fit]="is_selecting_pages ? 'page' : pdf_fit" [viewportHeight]="is_selecting_pages ? 0 : pdf_viewport_height"
+                                        [is_thumbnail]="is_selecting_pages" [contentBounds]="entry.content_bounds" />
+                                } @else if (section.pdf && view_mode === 'markdown') {
+                                    <article-pdf-markdown-page [section]="section" [theme]="theme" />
+                                } @else {
+                                    @if (entry.first) {
+                                        <p class="section-eyebrow">{{ section_label }} {{ entry.index + 1 }} <span>/ {{ sections.length }}</span></p>
+                                        <h2 class="section-heading">{{ section.title || section_label + ' ' + (entry.index + 1) }}</h2>
+                                    }
+                                    @if (format === 'text') {
+                                        <div class="plain-text-content" [attr.data-source-start]="entry.start" [attr.data-source-end]="entry.end" [textContent]="section.content.slice(entry.start, entry.end)"></div>
+                                    } @else if (section.content) {
+                                        <markdown-renderer [elements]="entry.elements" [theme]="theme" />
+                                    } @else {
+                                        <p class="empty-section">{{ ui(format === 'epub' ? '本章暂无内容。' : '本页暂无内容。') }}</p>
+                                    }
+                                }
+                                @if (evidence_reference(); as reference) {
+                                    @if (reference.page_id === section.id && (is_graph_panel_open() || is_question_panel_open() && is_question_feedback_visible())) {
+                                        <source-highlight [section]="section" [reference]="reference" />
+                                    }
+                                }
+                                @if (!is_selecting_pages) {
+                                    <article-task-cards [section]="section" [start]="entry.start" [end]="entry.end"
+                                        [class.plugins-hidden]="!is_plugins_visible()" [attr.inert]="is_plugins_visible() ? null : ''"
+                                        [attr.aria-hidden]="!is_plugins_visible()" />
+                                }
+                                @if (is_selecting_pages) {
+                                    <p class="thumbnail-page-number">{{ entry.index + 1 }}</p>
+                                }
+                            </section>
+                        } @empty {
+                                <div class="empty-article" role="status">
+                                    <icon [size]="32" color="var(--viewer-muted)" aria-hidden="true">auto_stories</icon>
+                                    @if (current_article.cover && !sections.length) {
+                                        <h2>{{ ui('无可读章节') }}</h2>
+                                        <p>{{ ui('本书只有封面，没有可读章节。') }}</p>
+                                    } @else {
+                                        <h2>{{ ui('暂无可读文章') }}</h2>
+                                        <p>{{ ui('将文本、Markdown、PDF 或 EPUB 文件拖到此处开始阅读。') }}</p>
+                                    }
+                                    <button class="choose-pdf-button" type="button" (click)="pdf_input.click()">{{ ui('选择文章') }}</button>
+                                </div>
+                        }
+                        @if (virtualized && virtual_after > 0) {
+                            <div class="virtual-spacer" aria-hidden="true" [style.height.px]="virtual_after"></div>
+                        }
+                        </div>
+                    </article>
+                </main>
+                @if (sections.length && !is_selecting_pages) {
+                    <nav #reading_toolbar class="reading-toolbar" [attr.aria-label]="ui('阅读控制')">
+                        <div class="toolbar-controls toolbar-navigation" [attr.aria-label]="section_label + (' ' + ui('控制'))" role="group">
+                            <button type="button" [attr.aria-label]="ui(by_chapter ? '上一章' : '上一页')"
+                                [title]="ui(by_chapter ? '上一章' : '上一页')" [disabled]="!can_move_previous" (click)="MoveSection(-1)">
+                                <icon [size]="18" color="currentColor" aria-hidden="true">arrow_back</icon>
+                                <span class="toolbar-label">{{ ui('上一个') }}</span>
+                            </button>
+                            <span class="page-count" aria-live="polite" [title]="page_position_label">{{ page_position_label }}</span>
+                            <button type="button" [attr.aria-label]="ui(by_chapter ? '下一章' : '下一页')"
+                                [title]="ui(by_chapter ? '下一章' : '下一页')" [disabled]="!can_move_next" (click)="MoveSection(1)">
+                                <span class="toolbar-label">{{ ui('下一个') }}</span>
+                                <icon [size]="18" color="currentColor" aria-hidden="true">arrow_forward</icon>
+                            </button>
+                        </div>
+                        <div class="toolbar-options">
+                            <button type="button" [title]="ui(is_plugins_visible() ? '隐藏插件' : '显示插件')"
+                                [attr.aria-label]="ui(is_plugins_visible() ? '隐藏插件' : '显示插件')"
+                                [attr.aria-pressed]="is_plugins_visible()" (click)="is_plugins_visible.set(!is_plugins_visible())">
+                                <icon [size]="18" color="currentColor" aria-hidden="true">extension</icon>
+                                <span class="toolbar-label">{{ ui('插件') }}</span>
+                            </button>
+                        @if (pdf_document) {
+                            <div class="toolbar-controls" role="group" [attr.aria-label]="ui('PDF 视图')">
+                                <button type="button" [title]="ui('PDF 视图')" [attr.aria-label]="ui('PDF 视图')" [attr.aria-pressed]="view_mode === 'pdf'" (click)="SetViewMode('pdf')">
+                                    <icon [size]="18" color="currentColor" aria-hidden="true">picture_as_pdf</icon>
+                                    <span class="toolbar-label">PDF</span>
+                                </button>
+                                <button type="button" [title]="'Markdown'" [attr.aria-label]="'Markdown'" [attr.aria-pressed]="view_mode === 'markdown'" (click)="SetViewMode('markdown')">
+                                    <icon [size]="18" color="currentColor" aria-hidden="true">notes</icon>
+                                    <span class="toolbar-label">Markdown</span>
+                                </button>
+                            </div>
+                            @if (view_mode === 'pdf') {
+                                <div class="toolbar-controls" role="group" [attr.aria-label]="ui('PDF 缩放')">
+                                    <button type="button" [title]="ui('适应页面')" [attr.aria-label]="ui('适应页面')" [attr.aria-pressed]="pdf_fit === 'page'" (click)="SetPdfFit('page')">
+                                        <icon [size]="18" color="currentColor" aria-hidden="true">fit_screen</icon>
+                                        <span class="toolbar-label">{{ ui('适应页面') }}</span>
+                                    </button>
+                                    <button type="button" [title]="ui('适应内容')" [attr.aria-label]="ui('适应内容')" [attr.aria-pressed]="pdf_fit === 'content'" (click)="SetPdfFit('content')">
+                                        <icon [size]="18" color="currentColor" aria-hidden="true">zoom_in</icon>
+                                        <span class="toolbar-label">{{ ui('适应内容') }}</span>
+                                    </button>
+                                </div>
+                            }
+                        }
+                        </div>
+                    </nav>
+                }
+                @if (selected_section && reading_state.annotations_open && annotation_ready) {
+                    <div class="annotations-region">
+                        <aside class="side-panel annotations-panel" [id]="annotations_id" [attr.aria-label]="annotation_label + (' ' + ui('批注'))"
+                            animate.enter="annotations-enter" animate.leave="annotations-leave">
+                            <annotation-panel [entityType]="reading_state.entity_type" [readingPosition]="reading_position()" [chapterId]="selected_section.id"
+                                (locationSelected)="FollowAnnotation($event)" (closed)="ToggleAnnotations()" />
+                        </aside>
+                    </div>
+                }
+            </div>
+        @if (is_question_panel_open()) {
+            <aside class="question-panel" [id]="question_panel_id" [attr.aria-label]="ui('题目')">
+                <reader-question-panel [article]="current_article" [(first_section)]="question_first_section" [(last_section)]="question_last_section"
+                    (range_selection_changed)="SetQuestionRangeSelection($event)"
+                    (reference_selected)="FollowEvidence($event)"
+                    (feedback_visibility_changed)="is_question_feedback_visible.set($event); evidence_reference.set(undefined)"
+                    (closed)="ToggleQuestions()" />
+            </aside>
+        }
+        @if (is_graph_panel_open()) {
+            <aside class="graph-panel" [id]="graph_panel_id" [attr.aria-label]="ui('图谱')">
+                <triple-panel [article]="current_article" [embedded_graph]="true"
+                    (reference_selected)="FollowEvidence($event)" (closed)="ToggleGraph()" />
+            </aside>
+        }
+        @if (selected_section) {
+            <nav-bar #annotations_toggle class="reader-rail annotations-rail floating" mode="lite" [top_items]="annotations_navigation"
+                [bottom_items]="reading_tools"
+                [active_item_id]="is_graph_panel_open() ? 'view-graph' : is_question_panel_open() ? 'create-question' : reading_state.annotations_open ? reading_state.entity_type : undefined"
+                [aria_label]="ui('批注导航')" (itemSelected)="SelectRightNavigation($event)" />
+        }
+        <reading-progress class="reading-scrollbar" [progress]="reading_progress" [disabled]="!reading_scrollable"
+            [controls]="reading_viewport_id" (progressChange)="SeekReadingProgress($event)" />
+    </div>
+
+    @if (reading_state.library_open) {
+        @if (triple_article(); as article) {
+            <triple-panel [id]="triple_panel_id" [article]="article" (closed)="triple_article.set(undefined)" />
+        }
+        @if (task_article(); as article) {
+            <task-panel [id]="task_panel_id" [article]="article" (closed)="task_article.set(undefined)" />
+        }
+    }
+</section>

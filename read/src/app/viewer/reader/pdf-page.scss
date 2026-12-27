@@ -1,0 +1,88 @@
+.article-pdf-page {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    .pdf-paper {
+        position: relative;
+        width: 100%;
+        margin-inline: auto;
+        overflow: hidden;
+        color: #171717;
+        background: #fff;
+    }
+
+    canvas {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .pdf-page-message {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 0;
+        padding: 20px;
+        color: var(--viewer-muted);
+        font: 13px/1.5 system-ui, sans-serif;
+        text-align: center;
+
+        p { margin: 0; }
+        button { padding: 6px 12px; font: inherit; cursor: pointer; }
+    }
+
+    // PDF.js 6 uses these variables and transforms to align selectable glyphs.
+    .textLayer {
+        --scale-round-x: 1px;
+        --scale-round-y: 1px;
+        --min-font-size: 1;
+        --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+        --min-font-size-inv: calc(1 / var(--min-font-size));
+        position: absolute;
+        top: 0;
+        left: 0;
+        overflow: clip;
+        color-scheme: only light;
+        text-align: initial;
+        line-height: 1;
+        letter-spacing: normal;
+        word-spacing: normal;
+        text-size-adjust: none;
+        forced-color-adjust: none;
+        transform-origin: 0 0;
+        caret-color: CanvasText;
+
+        :is(span, br) {
+            position: absolute;
+            color: transparent;
+            white-space: pre;
+            cursor: text;
+            transform-origin: 0 0;
+            user-select: text;
+        }
+
+        > :not(.markedContent), .markedContent span:not(.markedContent) {
+            --font-height: 0;
+            --scale-x: 1;
+            --rotate: 0deg;
+            z-index: 1;
+            font-size: calc(var(--text-scale-factor) * var(--font-height));
+            transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+        }
+
+        .markedContent { display: contents; }
+        span[role='img'] { user-select: none; cursor: default; }
+        ::selection { color: transparent; background: rgb(0 90 255 / 25%); }
+        br::selection { background: transparent; }
+        &[data-main-rotation='90'] { transform: rotate(90deg) translateY(-100%); }
+        &[data-main-rotation='180'] { transform: rotate(180deg) translate(-100%, -100%); }
+        &[data-main-rotation='270'] { transform: rotate(270deg) translateX(-100%); }
+    }
+}

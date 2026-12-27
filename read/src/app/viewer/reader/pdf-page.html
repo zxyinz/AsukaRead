@@ -1,0 +1,15 @@
+<div class="pdf-paper" [style.aspect-ratio]="aspect_ratio" [style.max-width.px]="paper_max_width"
+    [attr.data-crop-x]="crop_bounds.x" [attr.data-crop-width]="crop_bounds.width"
+    [attr.data-crop-y]="crop_bounds.y" [attr.data-crop-height]="crop_bounds.height"
+    [attr.aria-busy]="loading" [attr.aria-label]="(ui('PDF 页面') + ' ') + page.page_number">
+    <canvas #canvas aria-hidden="true"></canvas>
+    <div #text_layer class="textLayer"></div>
+    @if (error) {
+        <div class="pdf-page-message" role="alert">
+            <p>{{ ui(error) }}</p>
+            <button type="button" (click)="Retry()">{{ ui('再试一次') }}</button>
+        </div>
+    } @else if (!rendered) {
+        <p class="pdf-page-message" role="status">{{ loading ? ui('页面加载中…') : (ui('页') + ' ') + page.page_number }}</p>
+    }
+</div>

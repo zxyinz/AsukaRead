@@ -1,0 +1,11 @@
+:host { display: block; box-sizing: border-box; min-width: 0; padding: 16px; border: 1px solid var(--viewer-border); border-radius: 16px; background: var(--viewer-surface); color: var(--viewer-text); box-shadow: 0 2px 8px rgb(0 0 0 / 4%); overflow-wrap: anywhere; }
+h3 { margin: 0 0 14px; color: var(--viewer-text-secondary); font-size: 12px; font-weight: 600; }
+.evidence-item + .evidence-item { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--viewer-border-subtle); }
+button { color: inherit; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--viewer-focus); outline-offset: 2px; }
+button:disabled { cursor: default; }
+.evidence-item { display: flex; width: 100%; flex-direction: column; gap: 8px; padding: 0; border: 0; background: transparent; text-align: left; }
+.evidence-item:hover:not(:disabled) { color: var(--viewer-focus); }
+.fact-heading { font-size: 11px; font-weight: 600; }
+.fact-value { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.6; }
+.evidence-empty { margin: 8px 0 0; color: var(--viewer-muted); font-size: 11px; }

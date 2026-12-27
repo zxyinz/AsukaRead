@@ -1,0 +1,16 @@
+<div #paper class="pdf-markdown-paper" [style.aspect-ratio]="page.width + ' / ' + page.height">
+    @if (near_viewport) {
+        <div class="pdf-markdown-sheet" [style.width.px]="page.width" [style.height.px]="page.height" [style.transform]="'scale(' + scale + ')'">
+            @for (block of blocks; track block.source.start) {
+                <div class="pdf-markdown-block" [attr.data-source-start]="block.source.start" [attr.data-source-end]="block.source.end"
+                    [style.left.px]="block.source.rect.x * page.width" [style.top.px]="block.source.rect.y * page.height"
+                    [style.width.px]="block.source.rect.width * page.width" [style.height.px]="block.source.rect.height * page.height"
+                    [style.font-size.px]="block.source.font_size">
+                    <div #block_content class="pdf-markdown-block-content">
+                        <markdown-renderer [elements]="block.elements" [theme]="theme" />
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

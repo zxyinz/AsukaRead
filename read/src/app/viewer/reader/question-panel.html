@@ -1,0 +1,198 @@
+<header class="question-header">
+    <nav class="question-history" [attr.aria-label]="ui('历史题目')">
+        @for (questionnaire of previous_questionnaires(); track questionnaire.id) {
+            <div class="history-question" [class.selected]="questionnaire.id === question_task_id()">
+                <button type="button" class="history-open" [attr.aria-pressed]="questionnaire.id === question_task_id()"
+                    [disabled]="is_generating()" (click)="OpenQuestionnaire(questionnaire.id)">
+                    <span>{{ questionnaire.data.title ?? ui('问卷') }}</span>
+                    <small>{{ ui('题目数') }} {{ questionnaire.data.questions.length }}</small>
+                </button>
+                <button type="button" class="history-delete" [disabled]="is_generating()" [title]="ui('删除问卷')"
+                    [attr.aria-label]="ui('删除问卷') + ' · ' + (questionnaire.data.title ?? ui('问卷'))"
+                    (click)="RequestDeleteQuestionnaire(questionnaire.id)">
+                    <icon [size]="16" color="currentColor" aria-hidden="true">delete</icon>
+                </button>
+            </div>
+        }
+    </nav>
+    @if (has_questions() && (evaluation() || is_evaluating())) {
+        <button type="button" class="header-action" [attr.aria-pressed]="is_evaluation_visible()"
+            (click)="SetEvaluationView(!is_evaluation_visible())">
+            {{ ui(is_evaluation_visible() ? '隐藏反馈' : '查看反馈') }}
+        </button>
+    }
+    <div class="question-actions">
+        <button type="button" class="header-action" [disabled]="is_generating()" (click)="StartNewQuestions()">
+            <icon [size]="17" color="currentColor" aria-hidden="true">add</icon>
+            {{ ui('新建题目') }}
+        </button>
+        <button type="submit" class="header-action" [attr.form]="questionnaire_form_id"
+            [disabled]="!has_questions() || is_evaluating() || is_generating()"
+            [title]="ui('可只提交已作答题目')">
+            <icon [size]="17" color="currentColor" aria-hidden="true">send</icon>
+            {{ question_data()?.submit_label ?? ui('提交') }}
+        </button>
+        <button type="button" class="close-button" [title]="ui('关闭')" [attr.aria-label]="ui('关闭')" (click)="closed.emit()">
+            <icon [size]="18" color="currentColor" aria-hidden="true">close</icon>
+        </button>
+    </div>
+</header>
+
+<div class="question-workspace" [attr.aria-busy]="is_generating()">
+<div class="question-main">
+<div #question_content class="question-content" [class.selecting-range]="!has_questions()"
+    [class.with-feedback]="is_evaluation_visible() && (is_evaluating() || evaluation())"
+    [attr.inert]="is_generating() ? '' : null">
+    @if (is_generating() && (question_data()?.questions ?? []).length === 0) {
+        <div class="question-placeholder" aria-hidden="true">
+            @for (index of [1, 2, 3]; track index) {
+                <div class="placeholder-question"><span></span><span></span><span></span></div>
+            }
+        </div>
+    }
+    @if (!is_generating() && !has_questions()) {
+        <form class="range-controls" (submit)="$event.preventDefault(); Generate()">
+            <fieldset class="range-fields" [attr.aria-label]="ui('选择范围')">
+                <h3 class="range-title">{{ ui('选择范围') }}</h3>
+                <section-range [(first)]="first_section" [(last)]="last_section"
+                    [count]="article().sections.length" />
+                <label class="question-setting question-count-setting">
+                    <span class="field-label">{{ ui('题目总数') }}</span>
+                    <input #question_count_input type="number" min="1" step="1" required [value]="question_count()"
+                        (input)="question_count_input.validity.valid && question_count.set(question_count_input.valueAsNumber)">
+                </label>
+                <fieldset class="type-ratios" [attr.aria-label]="ui('题型比例')">
+                    <div class="field-label">{{ ui('题型比例') }}</div>
+                    <div class="ratio-options">
+                        @for (item of type_distribution(); track item.type; let last = $last) {
+                            <label class="ratio-option">
+                                <span>{{ ui(item.label) }}</span>
+                                <input #ratio_input type="number" min="0" step="1" required [value]="item.ratio"
+                                    (input)="SetTypeRatio(item.type, ratio_input)">
+                            </label>
+                            @if (!last) { <strong class="ratio-separator" aria-hidden="true">:</strong> }
+                        }
+                    </div>
+                    @if (ratio_total() === 0) {
+                        <small class="question-error">{{ ui('至少为一种题型设置比例') }}</small>
+                    }
+                </fieldset>
+                <label class="question-setting">
+                    <span class="field-label">{{ ui('测评要求（可选）') }}</span>
+                    <textarea #requirement_input rows="3" [value]="requirement()"
+                        [placeholder]="ui('想检验哪些概念、方法或推理？留空则按所选内容出题。')"
+                        (input)="requirement.set(requirement_input.value)"></textarea>
+                </label>
+                <fieldset class="difficulty-field" [attr.aria-label]="ui('题目难度')">
+                    <div class="field-label">{{ ui('题目难度') }}</div>
+                    <div class="difficulty-options">
+                        @for (value of levels; track value) {
+                            <label class="difficulty-option">
+                                <input type="radio" name="question-level" [value]="value" [checked]="level() === value"
+                                    (change)="level.set(value)">
+                                <span>{{ ui(level_labels[value]) }}</span>
+                            </label>
+                        }
+                    </div>
+                </fieldset>
+            </fieldset>
+            <div class="generation-actions">
+                <button type="submit" [disabled]="ratio_total() === 0">{{ ui('生成问题') }}</button>
+            </div>
+        </form>
+    }
+
+    @if (error()) {
+        <p class="question-error" role="alert">{{ ui(error()) }}</p>
+    }
+    @if (has_questions()) {
+        <section class="generated-questions" [attr.aria-label]="ui('生成的问题')">
+            <div [attr.inert]="is_evaluating() ? '' : null" [attr.aria-busy]="is_evaluating()">
+                <plugin-renderer [article_id]="article().id" [task_id]="question_task_id()!" [form_id]="questionnaire_form_id"
+                    [evaluation]="evaluation()" [show_feedback]="is_evaluation_visible()" (submitted)="Evaluate($event)"
+                    (reference_selected)="reference_selected.emit($event)" />
+            </div>
+        </section>
+    }
+</div>
+@if (is_evaluation_visible() && (is_evaluating() || evaluation())) {
+    <aside class="evaluation-panel" [attr.aria-label]="ui('测评反馈')" animate.enter="feedback-enter" animate.leave="feedback-leave">
+        <header class="evaluation-panel-header">
+            <div class="evaluation-header-content">
+                <h2>{{ ui('测评反馈') }}</h2>
+                @if (evaluation(); as result) {
+                    <p>{{ ui('已作答') }} <strong>{{ result.answered }}</strong> · {{ ui('未作答') }} {{ result.unanswered }}</p>
+                    <small>{{ ui('未作答题目不计为错误') }}</small>
+                }
+            </div>
+            <button type="button" class="close-button" [title]="ui('隐藏反馈')" [attr.aria-label]="ui('隐藏反馈')"
+                (click)="SetEvaluationView(false)">
+                <icon [size]="18" color="currentColor" aria-hidden="true">close</icon>
+            </button>
+        </header>
+        @if (is_evaluating()) {
+            <div class="evaluation-loading">
+                <icon [size]="28" [enable_animation]="true" color="var(--viewer-muted)" aria-hidden="true">progress_activity</icon>
+                <p role="status">{{ ui('正在评估答案…') }}</p>
+                <button type="button" (click)="Cancel()">{{ ui('取消') }}</button>
+            </div>
+        }
+        @if (evaluation(); as result) {
+            <div class="evaluation-results">
+                <div class="evaluation-overview">
+                    @for (stat of evaluation_stats(); track stat.understanding) {
+                        <div class="evaluation-stat" [attr.data-understanding]="stat.understanding">
+                            <div class="stat-copy">
+                                <div class="stat-heading">
+                                    <icon [size]="20" color="var(--result-color)" aria-hidden="true">{{ understanding_icons[stat.understanding] }}</icon>
+                                    <strong>{{ stat.count }}</strong>
+                                    <span>{{ ui(understanding_labels[stat.understanding]) }}</span>
+                                </div>
+                                <p class="stat-topics">{{ stat.topics.length ? stat.topics.join('、') : '—' }}</p>
+                                <button type="button" class="followup-button" [disabled]="is_generating() || is_evaluating() || stat.count === 0"
+                                    [attr.aria-label]="ui('专项训练') + ' · ' + ui(understanding_labels[stat.understanding])"
+                                    (click)="StartPractice(stat.understanding)">{{ ui('专项训练') }}</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <section class="evaluation-summary">
+                    <header class="evaluation-summary-header">
+                        <h3><icon [size]="20" color="currentColor" aria-hidden="true">lightbulb</icon>{{ ui('学习建议') }}</h3>
+                        <button type="button" class="followup-button" [disabled]="is_generating() || is_evaluating()"
+                            (click)="StartPractice()">{{ ui('综合训练') }}</button>
+                    </header>
+                    @if (result.summary) {
+                        <markdown-renderer [elements]="summary_elements()" />
+                    }
+                </section>
+            </div>
+        }
+    </aside>
+}
+@if (is_generating()) {
+    <div class="generation-overlay">
+        <div class="generation-status">
+            <icon [size]="28" [enable_animation]="true" color="var(--viewer-muted)" aria-hidden="true">progress_activity</icon>
+            <p class="question-status" role="status">{{ ui('正在生成问题…') }}</p>
+            <button type="button" (click)="Cancel()">{{ ui('取消') }}</button>
+        </div>
+    </div>
+}
+@if (delete_notice()) {
+    <p class="delete-notice" role="status">{{ ui(delete_notice()) }}</p>
+}
+</div>
+
+</div>
+
+<dialog #delete_dialog class="delete-dialog" [attr.aria-label]="ui('删除问卷')" (close)="pending_delete_id.set(undefined)">
+    <h2>{{ ui('删除问卷') }}</h2>
+    <p>{{ pending_delete_title() }}</p>
+    <p>{{ ui('确定删除这份问卷？') }}</p>
+    @if (delete_error()) { <p class="question-error" role="alert">{{ ui(delete_error()) }}</p> }
+    <div class="delete-dialog-actions">
+        <button type="button" autofocus (click)="delete_dialog.close()">{{ ui('取消') }}</button>
+        <button type="button" class="confirm-delete" (click)="DeleteQuestionnaire()">{{ ui('删除') }}</button>
+    </div>
+</dialog>

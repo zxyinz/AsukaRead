@@ -1,0 +1,22 @@
+// Viewer chrome follows the neutral palette used by the settings UI.
+@mixin Neutral {
+  --viewer-text: #202124;
+  --viewer-text-secondary: #5f6368;
+  --viewer-muted: #777d83;
+  --viewer-disabled: #9aa0a6;
+  --viewer-border: #d8dce1;
+  --viewer-border-subtle: #edf0f2;
+  --viewer-surface: #fff;
+  --viewer-surface-subtle: #f5f6f7;
+  --viewer-surface-alt: #fff;
+  --viewer-hover: #f1f3f4;
+  --viewer-selected: #e8eaed;
+  --viewer-accent: #5f6368;
+  --viewer-accent-muted: #bdc1c6;
+  --viewer-focus: #5f6368;
+  --chat-user-surface: #eaf2f8;
+  --chat-user-border: #a8c7fa;
+  --chat-user-text: #154360;
+  --viewer-mention-background: #dbeafe;
+  --viewer-mention-text: #1e40af;
+}

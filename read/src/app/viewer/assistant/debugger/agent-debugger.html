@@ -1,0 +1,153 @@
+<header class="debugger-header">
+    <div class="heading">
+        <icon [size]="20" color="currentColor" aria-hidden="true">bug_report</icon>
+        <h1>{{ ui('智能体调试') }}</h1>
+        <span class="muted">{{ threads().length }} {{ ui('个代理线程') }}</span>
+    </div>
+    <div class="header-actions">
+        <label class="recording-control" [title]="ui('在本次浏览器会话中记录新消息。')">
+            <input #recording type="checkbox" [attr.aria-label]="ui('记录新消息')" [checked]="settings.debug_mode()"
+                (change)="SetRecording(recording.checked)" />
+            <span>{{ ui('记录新消息') }}</span>
+        </label>
+        <button type="button" class="quiet-button" [disabled]="!can_clear" (click)="executor.ClearDebugRuns(document_id())"
+            [title]="ui('清除已完成的消息，保留进行中的消息和对话状态')">{{ ui('清除已完成项') }}</button>
+        <button type="button" class="icon-button" [attr.aria-label]="ui('关闭智能体调试')" [title]="ui('关闭智能体调试')" (click)="closed.emit()">
+            <icon [size]="20" color="currentColor" aria-hidden="true">close</icon>
+        </button>
+    </div>
+</header>
+<div class="debugger-columns">
+    <aside class="conversations-column" [attr.aria-label]="ui('文档对话')">
+        <header class="column-header">
+            <h2>{{ ui('对话列表') }}</h2>
+            <label class="conversation-history">
+                <span>{{ ui('历史会话') }}</span>
+                <select #history_select [value]="selected_thread()?.id ?? ''"
+                    (change)="SelectThread(history_select.value)">
+                    @for (thread of filtered_threads(); track thread.id) {
+                        <option [value]="thread.id">{{ ThreadTitle(thread) }}</option>
+                    }
+                </select>
+            </label>
+            <label class="search-field">
+                <icon [size]="16" color="currentColor" aria-hidden="true">search</icon>
+                <input #search type="search" [attr.aria-label]="ui('搜索对话、内容或批注')" [placeholder]="ui('搜索内容、批注或 ID')"
+                    [value]="filter()" (input)="SetFilter(search.value)" />
+            </label>
+        </header>
+        <div class="thread-columns" aria-hidden="true"><span>{{ ui('工作者') }}</span><span>{{ ui('协调者') }}</span></div>
+        <nav class="conversation-list" [attr.aria-label]="ui('已记录的对话')">
+            @for (event of sidebar_events(); track event.record.id) {
+                <article class="thread-event" [class.coordinator-event]="event.run.agent_type === coordinator_type">
+                    @if ($first || Minute(event.record.started_at) !== Minute(sidebar_events()[$index - 1].record.started_at)) {
+                        <time class="event-time" [attr.title]="FullTime(event.record.started_at)">{{ MinuteTime(event.record.started_at) }}</time>
+                    }
+                    <button type="button" class="event-bubble" [class.selected]="selected_event_id() === event.record.id"
+                        [attr.data-status]="event.record.status" [attr.aria-pressed]="selected_event_id() === event.record.id"
+                        [attr.title]="ui('API 和工具详情')" (click)="SelectSidebarAction(event.conversation, event.record)">
+                        <span class="event-heading">
+                            <icon [size]="14" color="currentColor" aria-hidden="true">{{ event.record.kind === 'model' ? 'auto_awesome' : 'terminal' }}</icon>
+                            <span class="event-name">{{ RecordTitle(event.record) }}</span>
+                            <icon class="event-state" [size]="13" color="currentColor" [enable_animation]="event.record.status === 'running'"
+                                [attr.title]="labelFor(event.record.status)" [attr.aria-label]="labelFor(event.record.status)">{{ event.record.status === 'running' ? 'progress_activity' : event.record.status === 'completed' ? 'check' : 'close' }}</icon>
+                        </span>
+                        @if (event.record.kind === 'model' && !event.record.tool_call && (event.record.response?.text || event.record.text)) {
+                            <span class="event-text">{{ event.record.response?.text || event.record.text }}</span>
+                        }
+                    </button>
+                </article>
+            } @empty {
+                <div class="empty-state">
+                    @if (filter()) { <p>{{ ui('没有匹配的对话。') }}</p> }
+                    @else {
+                        <icon [size]="28" color="currentColor" aria-hidden="true">history</icon>
+                        <h3>{{ ui('暂无对话记录') }}</h3>
+                        <p>{{ !settings.debug_mode() ? ui('启用记录后处理批注。') : ui('导入文章或处理批注以跟踪智能体。') }}</p>
+                    }
+                </div>
+            }
+        </nav>
+    </aside>
+
+    @if (selected_thread(); as thread) {
+        <section class="conversation-column" [attr.aria-label]="ui('连续智能体对话')">
+            <header class="conversation-header">
+                <div><h2>{{ thread.document_name || ui('阅读器对话') }}</h2>
+                    <p>{{ ThreadTitle(thread) }} · {{ thread.messages.length }} {{ ui('条消息') }}</p></div>
+                <button type="button" class="quiet-button follow-button" [class.active]="follow_latest()"
+                    [attr.aria-pressed]="follow_latest()" (click)="FollowLatest()">{{ follow_latest() ? ui('跟随最新消息') : ui('跳转到最新消息') }}</button>
+            </header>
+            <div #feed class="conversation-feed" tabindex="0" [attr.aria-label]="ui('原文与生成的批注')" (scroll)="OnFeedScroll()">
+                @if (filter()) { <p class="search-summary">{{ ui('正在显示') }} {{ visible_messages().length }} {{ ui('共计') }} {{ thread.messages.length }} {{ ui('条消息，搜索词“') }}{{ filter() }}”.</p> }
+                @for (message of visible_messages(); track message.run.id) {
+                    <article class="message-card" [attr.data-message-id]="message.run.id">
+                        <header class="message-header">
+                            <div class="message-heading"><h3>{{ message.run.agent_type ? labelFor(message.run.agent_type!) : message.run.label }} · {{ ui('消息') }} {{ message.number }}</h3>
+                                @if (message.run.scope; as scope) { <span class="muted">{{ ui('尝试') }} {{ scope.attempt }}</span> }
+                                <span class="status" [attr.data-status]="message.run.status">{{ labelFor(message.run.status) }}</span></div>
+                            <div class="message-meta"><span>{{ message.run.model }}</span>
+                                <time [attr.title]="FullTime(message.run.started_at)">{{ Time(message.run.started_at) }}</time><span>{{ Duration(message.run) }}</span></div>
+                        </header>
+                        <p class="agent-identity"><code>{{ message.run.conversation_id }}</code>
+                            @if (message.run.parent_conversation_id) { <span>← <code>{{ message.run.parent_conversation_id }}</code></span> }
+                        </p>
+                        @if (message.run.error) { <p class="error-message" role="status">{{ message.run.error }}</p> }
+                        <section class="actual-input">
+                            <p class="message-role">user</p>
+                            <pre>{{ message.run.input }}</pre>
+                            @let images = InputImages(message.run);
+                            @if (images.length) {
+                                <div class="input-images">
+                                    @for (image of images; track $index) {
+                                        <img [src]="image" [alt]="ui('图片') + ' ' + ($index + 1)" loading="lazy" decoding="async" />
+                                    }
+                                </div>
+                            }
+                        </section>
+                        <footer class="message-details">
+                            <div class="trace-content">
+                                @for (record of Records(message.run); track record.id) {
+                                    <details class="trace-record" [attr.data-kind]="record.kind === 'tool' ? 'response' : record.tool_call ? 'call' : 'model'"
+                                        [open]="IsExpanded(record.id)" [attr.data-event-id]="record.id" (toggle)="SetExpanded(record.id, $event)">
+                                        <summary class="trace-summary">
+                                            <span class="trace-icon"><icon [size]="15" color="currentColor" aria-hidden="true">{{ record.kind === 'tool' ? 'subdirectory_arrow_right' : record.tool_call ? 'terminal' : 'auto_awesome' }}</icon></span>
+                                            <span class="trace-heading">
+                                                <span class="trace-kind">{{ record.kind === 'tool' ? 'Tool response' : record.tool_call ? 'Tool call' : 'Model response' }}</span>
+                                                <strong class="trace-name">{{ record.tool_call?.name ?? (record.kind === 'tool' ? record.call.name : '') }}</strong>
+                                            </span>
+                                            <span class="trace-meta"><span class="status" [attr.data-status]="record.status">{{ labelFor(record.status) }}</span><span class="trace-duration">{{ Duration(record) }}</span></span>
+                                            <icon class="trace-chevron" [size]="16" color="currentColor" aria-hidden="true">chevron_right</icon>
+                                        </summary>
+                                        @if (IsExpanded(record.id)) {
+                                            <div class="trace-body">
+                                                <p class="message-role">{{ record.kind === 'tool' ? 'tool' : 'assistant' }}</p>
+                                                @if (record.error) { <p class="error-message">{{ record.error }}</p> }
+                                                @if (record.tool_call; as call) {
+                                                    <pre>{{ Payload(call.arguments) }}</pre>
+                                                } @else if (record.kind === 'model') {
+                                                    @if (record.response?.refusal) { <p class="error-message">{{ record.response!.refusal }}</p> }
+                                                    @if (record.response?.incomplete_reason) { <p class="error-message">{{ ui('未完成：') }} {{ record.response!.incomplete_reason }}</p> }
+                                                    @if (record.response?.text || record.text) { <pre>{{ record.response?.text || record.text }}</pre> }
+                                                    @if (!record.response && !record.text) { <p class="muted">{{ record.status === 'running' ? ui('等待模型输出…') : ui('暂无模型响应。') }}</p> }
+                                                } @else {
+                                                    @if (record.result; as result) {
+                                                        <p class="result-code">{{ result.result.code }}@if (result.result.message) { · {{ result.result.message }} }</p>
+                                                        @if (result.result.data !== undefined) { <pre>{{ Payload(result.result.data) }}</pre> }
+                                                    } @else { <p class="muted">{{ record.status === 'running' ? ui('工具运行中…') : ui('暂无工具结果。') }}</p> }
+                                                }
+                                            </div>
+                                        }
+                                    </details>
+                                } @empty { <p class="muted">{{ ui('等待首次 API 调用…') }}</p> }
+                            </div>
+                        </footer>
+                    </article>
+                } @empty { <p class="empty-state">{{ ui('没有匹配的消息。') }}</p> }
+            </div>
+        </section>
+    } @else {
+        <section class="no-selection" [attr.aria-label]="ui('智能体调试帮助')"><icon [size]="36" color="currentColor" aria-hidden="true">smart_toy</icon>
+            <h2>{{ ui('按阶段和批次查看智能体会话') }}</h2><p>{{ ui('显示实际发送的消息、模型响应和工具调用。') }}</p></section>
+    }
+</div>

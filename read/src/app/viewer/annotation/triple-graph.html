@@ -1,0 +1,45 @@
+@if (graph().nodes.length) {
+    <div class="graph-controls">
+        <button type="button" [attr.aria-label]="ui('缩小')" (click)="Zoom(1 / 1.25)">−</button>
+        <button type="button" (click)="Fit()">{{ ui('适应画布') }}</button>
+        <button type="button" [attr.aria-label]="ui('放大')" (click)="Zoom(1.25)">+</button>
+        <button type="button" class="physics-toggle" [attr.aria-pressed]="is_physics_enabled()"
+            [title]="ui(is_physics_enabled() ? '切换默认布局' : '切换物理布局')"
+            (click)="TogglePhysics()">{{ ui('物理布局') }}</button>
+    </div>
+    <svg [attr.viewBox]="view_box()" role="group" [attr.aria-label]="ui('三元组图谱')"
+        (wheel)="Wheel($event)" (pointerdown)="BeginDrag($event)" (pointermove)="Drag($event)"
+        (pointerup)="EndDrag($event)" (pointercancel)="EndDrag($event)">
+        <defs>
+            <marker id="triple-graph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 Z" fill="#999" />
+            </marker>
+        </defs>
+        @for (edge of graph().edges; track edge.key) {
+            <path class="edge" [attr.d]="edge.path" marker-end="url(#triple-graph-arrow)" />
+            <g [attr.transform]="'translate(' + edge.label_x + ' ' + edge.label_y + ')'">
+                <rect class="edge-label" [attr.x]="-edge.predicate.length * 6 - 6" y="-11"
+                    [attr.width]="edge.predicate.length * 12 + 12" height="22" rx="6" />
+                <text class="predicate" text-anchor="middle" dominant-baseline="central">{{ edge.predicate }}</text>
+            </g>
+        }
+        @for (node of graph().nodes; track node.key) {
+            <g class="graph-node" [class.physics-node]="is_physics_enabled()" [class.selectable-node]="selectable()"
+                [attr.role]="selectable() ? 'button' : null" [attr.tabindex]="selectable() ? 0 : null" [attr.aria-label]="node.name"
+                (pointerdown)="BeginNodeInteraction($event, node)"
+                (keydown.enter)="SelectNode(node)" (keydown.space)="$event.preventDefault(); SelectNode(node)">
+                <circle class="node-dot" [class.entity-dot]="node.is_entity" [attr.cx]="node.x" [attr.cy]="node.y"
+                    [attr.r]="node.is_entity ? 12 : 7" />
+                <foreignObject [attr.x]="node.x - node.width / 2" [attr.y]="node.y + 18"
+                    [attr.width]="node.width" [attr.height]="node.height">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="node" [class.entity]="node.is_entity">
+                        <span>{{ node.name }}</span>
+                        @if (node.type) { <small>{{ ui(node.type) }}</small> }
+                    </div>
+                </foreignObject>
+            </g>
+        }
+    </svg>
+} @else {
+    <p class="empty-state">{{ ui('当前范围暂无三元组。') }}</p>
+}

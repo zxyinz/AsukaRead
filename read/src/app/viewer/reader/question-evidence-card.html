@@ -1,0 +1,15 @@
+<h3>{{ ui('题目依据') }}</h3>
+@for (item of items(); track $index) {
+    <button type="button" class="evidence-item" [disabled]="!item.reference"
+        (click)="reference_selected.emit(item.reference!)">
+        @if (item.predicate) {
+            <span class="fact-heading">{{ item.subject }} → {{ item.predicate }}</span>
+            @if (item.object) { <span class="fact-value">{{ item.object }}</span> }
+        } @else {
+            <span class="fact-value">{{ ui('原文依据') }}</span>
+        }
+        @if (!item.reference) { <span class="evidence-empty">{{ ui('引用不可用') }}</span> }
+    </button>
+} @empty {
+    <p class="evidence-empty">{{ ui('暂无证据') }}</p>
+}

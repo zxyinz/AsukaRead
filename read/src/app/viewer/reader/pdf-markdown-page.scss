@@ -1,0 +1,44 @@
+.article-pdf-markdown-page {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    .pdf-markdown-paper {
+        position: relative;
+        width: 100%;
+        max-width: 1200px;
+        margin-inline: auto;
+        overflow: hidden;
+        background: #fff;
+        color: #171717;
+        box-shadow: 0 1px 8px rgb(0 0 0 / 8%);
+    }
+
+    .pdf-markdown-sheet { position: absolute; inset: 0 auto auto 0; transform-origin: top left; }
+    .pdf-markdown-block { position: absolute; box-sizing: border-box; }
+    .pdf-markdown-block-content { width: 100%; transform-origin: top left; }
+
+    markdown-renderer {
+        --markdown-font-size: 1em;
+        --markdown-line-height: 1.2;
+        --markdown-block-spacing: 0.45em;
+        --markdown-heading-font-size: 1.25em;
+        --markdown-code-font-size: 0.9em;
+        --markdown-table-font-size: 0.95em;
+        --markdown-table-min-width: 0;
+        --markdown-table-overflow-wrap: normal;
+        --markdown-overflow: visible;
+        font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    .pdf-markdown-block .pdf-markdown-block-content .markdown-content {
+        h1, h2, h3, h4, h5, h6 { margin: 0.6em 0 0.35em; line-height: 1.1; }
+        > :first-child { margin-top: 0; }
+        > :last-child { margin-bottom: 0; }
+        ul, ol { padding-left: 1.4em; }
+        li + li { margin-top: 0.2em; }
+        th, td { padding: 0.2em 0.35em; }
+        img { display: block; max-height: none; border-radius: 0; }
+        .math-block { padding-block: 0.2em; }
+    }
+}

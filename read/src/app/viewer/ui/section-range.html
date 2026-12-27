@@ -1,0 +1,7 @@
+<div class="range-track"></div>
+<div class="range-selection" [style.left.%]="start_percent()" [style.right.%]="100 - end_percent()"></div>
+<input #range_start type="range" min="1" [max]="count()" [value]="first()"
+    [disabled]="disabled() || count() < 2" [style.z-index]="first() === count() ? 3 : 1"
+    [attr.aria-label]="ui('起始位置')" (input)="SetRangeStart(range_start)" />
+<input #range_end type="range" min="1" [max]="count()" [value]="last()"
+    [disabled]="disabled() || count() < 2" [attr.aria-label]="ui('结束位置')" (input)="SetRangeEnd(range_end)" />
