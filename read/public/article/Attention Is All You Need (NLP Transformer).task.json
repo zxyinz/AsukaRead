@@ -1,0 +1,356 @@
+{
+  "tasks": {
+    "1": {
+      "id": 1,
+      "plugin_name": "text-block",
+      "requirement": "在论文开头生成阅读前导览，使用 Markdown 文本块，title 为“阅读导览”。\n面向尚未阅读论文的读者，提供判断研究质量与相关性所需的概览，不复述摘要，不给出是否值得阅读、推荐程度或总体价值的结论，不评分、不排名。\n按以下六个标签分别写一个简短段落：写作质量、数据与证据、应用范围、类似研究、创新与研究依赖、独立验证。每段使用“**标签**：说明”格式，段落之间空一行，不加总标题，不使用项目符号或编号，不添加总结段。\n写作质量说明组织、表达与可读性；数据与证据概括数据来源、比较与验证方式、可核查性及证据缺口，不把公开数据或代码等同于结果已被证实。\n应用范围区分潜在用途与论文实际验证的领域，说明范围较宽还是较窄；类似研究概括文中提到的相近工作；创新与研究依赖说明新意及沿用了哪些已有成果；独立验证区分作者团队实验与外部独立复现，不把文中未说明写成不存在。\n每项依据论文事实给出简短说明，区分作者主张、正文证据与材料不足，不把创新主张写成已确认的领域突破。不要展开方法、公式、实验数字、表格编号、页码或具体矛盾细节；如发现结果表述不一致，只概括说明，具体依据留给文末分析。",
+      "data": {
+        "title": "阅读导览",
+        "text": "**写作质量**：结构清楚，配有架构图、公式和实现说明，但部分实验结果的表述存在不一致。\n\n**数据与证据**：使用公开数据集，提供基线比较、组件消融和代码地址；部分成本数据来自估算，未报告多次独立训练的结果波动。\n\n**应用范围**：潜在用途较宽，可用于序列建模；本文验证集中于翻译和句法解析，其他领域仍属于应用设想。\n\n**类似研究**：已有卷积序列模型和自注意力研究探索相近问题，本文介绍了相关工作及其区别。\n\n**创新与研究依赖**：沿用编码器—解码器、注意力和残差连接等已有成果，创新集中于纯注意力架构及其组合设计。\n\n**独立验证**：实验由作者团队完成，文中未提供外部团队独立复现的证据。"
+      }
+    },
+    "2": {
+      "id": 2,
+      "plugin_name": "text-block",
+      "requirement": "在论文末尾生成详细分析与评论，使用 Markdown 文本块，title 为“分析与评论”，正文可按内容分节。\n围绕研究问题及其意义、作者提出的新概念与贡献、相对文中已有工作的具体差异、作者的突破性主张、方法设计、主张对应的实验或理论证据、比较条件、统计信息、可复现材料及尚未验证或未说明的事项组织内容。\n明确区分作者声称、正文证据支持和提供材料不足。创新性比较只依据文中实际介绍的工作，不声称已确认领域首创。保留关键数字、适用条件和必要的页码依据，不把材料未说明写成作者没有做。\n结合具体依据评论论文的贡献、证据强弱、局限及结论的适用范围，不评分、不排名，不用笼统评价代替分析。内容面向已经读完论文的读者，不重复开头的简短导览。",
+      "data": {
+        "title": "分析与评论",
+        "text": "## 研究问题及其意义\n\n论文（NIPS 2017，arXiv:1706.03762v5 [cs.CL] 6 Dec 2017）针对的问题是：序列转导模型中循环与卷积计算带来的顺序性，限制了训练期间在样本内并行计算，也使长序列下显存限制了跨样本批处理（p.2）。RNN/LSTM/GRU 是该领域主流方法，但其计算沿输入输出符号位置因子化，无法在训练样本内并行。作者的研究问题是：能否用纯注意力机制替代循环与卷积，同时提高并行性与训练效率。意义在于，这一转向使序列建模从依赖循环结构转向更可并行的全局注意力，并直接影响后续大量注意力模型的设计。\n\n## 新概念与贡献\n\n作者提出的新概念是 Transformer：一种仅基于注意力机制、完全抛弃循环与卷积的序列转导架构（p.1–3）。其核心贡献是：(i) 提出 Encoder/Decoder 纯注意力架构，encoder/decoder 各为 N=6 层相同层堆叠，整体输出维度 d_model=512；(ii) 在 WMT 2014 两项翻译任务上报告新 SOTA，且训练成本远低于先前模型；(iii) 在英语构式解析（WSJ）上给出泛化证据；(iv) 公开 tensor2tensor 代码。作者称其为首个仅基于注意力的序列转导模型（p.10）——这是论文的自述定位，不等于对领域首创的独立确认。\n\n## 相对文中已有工作的具体差异\n\n- 相对 RNN/LSTM/GRU（Hochreiter & Schmidhuber 1997；Chung et al. 2014，p.2）：差异不只是组件替换，而是计算结构本质改变——从逐符号顺序因子化改为以常数操作数连接任意两位置。\n- 相对 Extended Neural GPU（Kaiser & Bengio 2016 [16]，p.2）：该工作减少顺序计算的基础性工作与本文同属“减少顺序计算”方向，但本文进一步完全放弃循环/卷积。\n- 相对 ByteNet（Kalchbrenner 等，p.2）与 ConvS2S（Gehring 等，p.2）：两者都用卷积神经网络作为基本构建块；与任意两位置间的操作数分别随距离对数增长（ByteNet）与线性增长（ConvS2S）。Transformer 将其降为常数 O(1)，但作者明确指出代价是平均注意力位置分辨率降低，需依赖 Multi-Head Attention 来抵消。\n- 相对 Self-Attention 应用（p.2）：Self-attention 已用于 reading comprehension、abstractive summarization、textual entailment 与 task-independent sentence representation，以及 end-to-end memory networks（递归注意力而非序列对齐 recurrence）；本文的差异在于将注意力从“与循环结合”的常见用法中完全剥离，成为唯一计算机制。\n\n## 作者的突破性主张\n\n作者声称（基于正文与 Table 2）：仅基于注意力、无循环/卷积；在 WMT 2014 EN-DE/EN-FR 达到新 SOTA；训练成本远低于先前模型。具体为 EN-DE big model 28.4 BLEU，超过所有已报道模型及 ensembles 的 2.0+ BLEU；EN-FR big model 41.8 BLEU，超过所有已报道单模型，且训练成本低于先前 SOTA 模型约 1/4（p.8）。这些是论文的明确声称，不应把“SOTA/首创”当作经外部复核的结论。\n\n## 方法设计\n\n- Encoder：N=6 层，每层含 multi-head self-attention 与 position-wise FFN；每个子层输出为 LayerNorm(x + Sublayer(x))，残差连接后接 layer normalization；d_model=512（p.3）。\n- Decoder：N=6 层，额外插入对 encoder 输出的 multi-head attention 子层；self-attention 子层带掩码，防止位置 i 关注其后位置；输出 embedding 右偏一位，保证位置 i 的预测只依赖位置 < i 的已知输出（p.3）。\n- Scaled Dot-Product Attention（p.4）：Attention(Q,K,V)=softmax(QK^T/sqrt(d_k))V；缩放因子 1/sqrt(d_k) 用于抵消大 d_k 下 dot product 幅度过大导致 softmax 梯度极小的问题；与 additive attention 理论复杂度相近，但 dot-product 更快更省空间。\n- Multi-Head Attention（p.4–5）：h=8 个并行头，每个头 d_k=d_v=d_model/h=64；不同子空间并行关注不同位置，输出拼接后再线性投影；总计算量与全维度单头相近。\n- Position-wise FFN（p.5）：FFN(x)=max(0, xW_1+b_1)W_2+b_2；输入输出维度 d_model=512，内层维度 d_ff=2048；相当于核大小 1 的两次卷积；各层参数不同。\n- Positional Encoding（p.5–6）：无 recurrence/convolution 的 Transformer 靠加到输入 embedding 的正弦/余弦编码注入位置信息；维度与 embedding 相同 d_model。选择理由：对任意固定偏移 k，PE_{pos+k} 可表示为 PE_{pos} 的线性函数，假设便于学习按相对位置关注；还可外推到比训练更长的序列。\n- 计算复杂度（p.6）：自注意力层在序列长度 n 小于表示维度 d 时更快于 RNN/卷积层；自注意力最大路径长度 O(1)、顺序操作 O(1)；卷积层一般比循环层贵 k 倍。但对极长序列 O(n^2·d) 受限；可将自注意力限制在大小 r 的邻域（路径长度升为 O(n/r)），但本文未验证（p.7）。\n- 训练/解码设置（p.7–8）：base model 每步约 0.4 秒、100K steps（约 12 小时）；big model 每步约 1.0 秒、300K steps（3.5 天）；8×NVIDIA P100 GPU；学习率 warmup_steps=4000，lrate = d_model^(-0.5)·min(step^(-0.5), step·warmup^(-1.5))；label smoothing ls=0.1；base 使用 P_drop=0.1，EN-FR big 模型用 P_drop=0.1 而非默认 0.3；beam search beam size=4、长度惩罚 α=0.6、最大输出长度=输入长度+50 且可提前终止；checkpoint 平均：base 取最后 5 个（每 10 分钟一个），big 取最后 20 个。\n\n## 主张对应的实验/理论证据\n\n- Table 2（p.8，WMT 2014）：EN-DE——ByteNet 23.75；GNMT+RL 24.6；ConvS2S 25.16；MoE 26.03；GNMT+RL Ensemble 26.30；ConvS2S Ensemble 26.36；Transformer base 27.3；Transformer big 28.4。EN-DE 训练成本 FLOPs：GNMT+RL 2.3e19；ConvS2S 9.6e18；MoE 2.0e19；GNMT+RL Ensemble 1.8e20；ConvS2S Ensemble 7.7e19；Transformer base 3.3e18；Transformer big 2.3e19。EN-FR：Deep-Att+PosUnk 39.2；GNMT+RL 39.92；ConvS2S 40.46；MoE 40.56；Deep-Att+PosUnk Ensemble 40.4；GNMT+RL Ensemble 41.16；ConvS2S Ensemble 41.29；Transformer base 38.1；Transformer big 41.8。EN-DE 结果支持“新 SOTA 且更快”的声称；EN-FR 结果支持 big 模型超过所有已报道单模型，但 base 模型（38.1）低于多个已报道 ensemble，说明“SOTA”主要体现在 big model 与成本对比上。\n- Table 3 消融（p.9，dev set，EN-DE；base 6层/512/2048/8头/64/64/0.1/0.1/100K，65M 参数）：h=1 → PPL 5.29/BLEU 24.9；h=4 → 5.00/25.5；h=16 → 4.91/25.8；h=32 → 5.01/25.4；d_k=16 → 5.16/25.1（58M）；d_k=32 → 5.01/25.4（60M）；N=2 → 6.11/23.7（36M）；N=4 → 5.19/25.3（50M）；N=8 → 4.88/25.5（80M）；d_model=256 → 5.75/24.5（28M）；d_model=1024 → 4.66/26.0（168M）；d_ff=1024 → 5.12/25.4（53M）；d_ff=4096 → 4.75/26.2（90M）；dropout 0.0 → 5.77/24.6；dropout 0.2 → 4.95/25.5；ls 0.0 → 4.67/25.3；ls 0.2 → 5.47/25.7；positional embedding 替代 sinusoidal → 4.92/25.7；big → 4.33/26.4（213M）。证据显示 base 配置并非唯一最优，多头/较深/更大 d_model/d_ff 有增益，但存在收益递减与配置敏感性。\n- Table 4（p.9–10，英语构式解析）：4 层 Transformer（d_model=1024，WSJ only vocab 16K、semi-supervised vocab 32K；beam size=21；α=0.3；最大输出长度=输入长度+300；semi-supervised 用 high-confidence 与 BerkeleyParser 语料约 17M 句，WSJ only 约 40K 训练句）。结果：WSJ only Transformer 91.3 F1（优于仅 WSJ 训练的 Berkeley-Parser）；semi-supervised 92.7 F1，超过 McClosky et al. 92.1 与 Vinyals & Kaiser 92.1；仅次于 Dyer et al. 93.3（generative）与 Luong et al. 93.0（multi-task）。这是跨任务泛化证据，但 WSJ 为单一解析任务，不足以证明通用性。\n\n## 比较条件\n\n翻译比较基于 WMT 2014 EN-DE（~4.5M 句对，byte-pair encoding，共享源-目标词汇约 37000 tokens）与 EN-FR（36M 句，32000 word-piece 词汇）；beam size=4、α=0.6、检查点平均（base 5 个、big 20 个）、8×P100 GPU、训练步数 base 100K/big 300K、GPU 时间 base 约 12 小时/big 3.5 天。构式解析条件不同：4 层、d_model=1024、beam size=21、α=0.3、最大输出长度+300，且半监督数据规模（~17M 句）与 WSJ only（~40K 句）差异很大。\n\n## 可复现材料\n\n代码公开于 tensor2tensor（p.10）；论文版本 arXiv:1706.03762v5 [cs.CL] 6 Dec 2017（p.1）。正文提供训练/评估设置（学习率调度、label smoothing、dropout、beam search、checkpoint 平均、FLOPs 成本），但未提供完整超参数表之外的逐项复现说明。\n\n## 尚未验证或未说明的事项\n\n- 极长序列受限注意力（大小 r 邻域，路径长度 O(n/r)）仅作为方向性说明，未在本文中验证（p.7）。\n- 生成仍需自回归逐步进行，输出侧仍为顺序（p.10）；减少生成顺序性是开放方向。\n- 仅验证了文本模态；扩展到非文本输入输出（图像、音频、视频）未验证（p.10）。\n- Table 2 中 Transformer base/big 的 EN-FR 训练成本 FLOPs 未列出（p.8）。\n- 实验范围仅两项机器翻译任务加一个构式解析任务；未验证其他任务或领域。\n- 正文明确说明 sinusoidal 编码可外推到更长序列，但未给出长序列实验证据；构式解析结果与翻译结果在条件上不同，不能直接横向比较。"
+      }
+    },
+    "3": {
+      "id": 3,
+      "plugin_name": "questionnaire",
+      "requirement": "{\"requirement\":\"\",\"first_section\":1,\"last_section\":4,\"page_ids\":[\"page-1\",\"page-2\",\"page-3\",\"page-4\"],\"level\":\"intermediate\",\"question_count\":10,\"type_ratios\":{\"boolean\":1,\"single-choice\":1,\"multiple-choice\":1,\"text\":1},\"type_counts\":{\"boolean\":3,\"single-choice\":3,\"multiple-choice\":2,\"text\":2}}",
+      "data": {
+        "questions": [
+          {
+            "content": "Transformer 是一种完全基于注意力机制的序列转导模型，摒弃了循环与卷积。",
+            "id": "q1",
+            "title": "架构核心主张",
+            "type": "boolean",
+            "topics": [
+              "Transformer 架构"
+            ],
+            "evidence": [
+              {
+                "type": "predicate",
+                "subject": "基于注意力机制的 Transformer 架构",
+                "predicate": "事实",
+                "object": "第 2 节主张：据作者所知，Transformer 是第一个完全依赖自注意力计算输入输出表示、不使用序列对齐 RNN 或卷积的转导模型。"
+              }
+            ]
+          },
+          {
+            "content": "Transformer 的编码器由 N = 6 个相同结构的层堆叠而成，每层包含 multi-head self-attention 与 position-wise 全连接前馈网络。",
+            "id": "q2",
+            "title": "编码器结构",
+            "type": "boolean",
+            "topics": [
+              "编码器结构"
+            ],
+            "evidence": [
+              {
+                "type": "predicate",
+                "subject": "Transformer",
+                "predicate": "事实",
+                "object": "编码器由 N = 6 个相同结构的层堆叠而成，每层有两个子层：第一是一个 multi-head self-attention 机制，第二是一个简单的 position-wise 全连接前馈网络。"
+              }
+            ]
+          },
+          {
+            "content": "Scaled dot-product attention 中，缩放因子 1/√dk 的作用是让点积幅值变大，以避免 softmax 进入梯度极小的区域。",
+            "id": "q3",
+            "title": "缩放因子的作用",
+            "type": "boolean",
+            "topics": [
+              "注意力缩放"
+            ],
+            "evidence": [
+              {
+                "type": "predicate",
+                "subject": "Scaled Dot-Product Attention",
+                "predicate": "事实",
+                "object": "缩放因子 1/√dk 的选择依据（作者推测，未验证）：对较大的 dk，点积幅值变大，将 softmax 函数推入梯度极小的区域；为抵消这一效应，作者将点积乘以 1/√dk。"
+              }
+            ]
+          },
+          {
+            "content": "Transformer 相较于循环或卷积方法，其核心设计思路是什么？",
+            "id": "q4",
+            "title": "核心设计思路",
+            "type": "single-choice",
+            "options": [
+              {
+                "id": "attention",
+                "label": "完全基于注意力机制，摒弃循环与卷积"
+              },
+              {
+                "id": "rnn",
+                "label": "基于循环神经网络序列建模"
+              },
+              {
+                "id": "conv",
+                "label": "基于卷积神经网络并行计算"
+              },
+              {
+                "id": "memory",
+                "label": "基于记忆网络检索"
+              }
+            ],
+            "topics": [
+              "Transformer 架构"
+            ],
+            "evidence": [
+              {
+                "type": "predicate",
+                "subject": "Transformer",
+                "predicate": "描述",
+                "object": "一种基于 encoder-decoder 结构的序列转导模型：编码器与解码器均由堆叠的 self-attention 和 point-wise 全连接层构成，完全依赖注意力机制、摈弃循环与卷积；编码器为 N = 6 层相同结构的堆叠，解码器额外插入一个对编码器输出执行 multi-head attention 的子层。"
+              }
+            ]
+          },
+          {
+            "content": "Scaled dot-product attention 的输出应如何计算？",
+            "id": "q5",
+            "title": "Scaled dot-product attention 的计算方式",
+            "type": "single-choice",
+            "options": [
+              {
+                "id": "formula",
+                "label": "Attention(Q,K,V)=softmax(QKᵀ/√dk)V"
+              },
+              {
+                "id": "sum",
+                "label": "Attention(Q,K,V)=QKᵀV"
+              },
+              {
+                "id": "softmax_v",
+                "label": "Attention(Q,K,V)=softmax(V)Q"
+              },
+              {
+                "id": "linear",
+                "label": "Attention(Q,K,V)=QKᵀ+V"
+              }
+            ],
+            "topics": [
+              "注意力计算"
+            ],
+            "evidence": [
+              {
+                "type": "predicate",
+                "subject": "Scaled Dot-Product Attention",
+                "predicate": "描述",
+                "object": "Transformer 采用的注意力函数：输入为维度 dk 的 queries 和 keys 以及维度 dv 的 values，计算查询与所有 key 的点积并除以 √dk，再对权重应用 softmax 函数，即 Attention(Q,K,V)=softmax(QK^T/√dk)V；实践中将一组查询打包成矩阵 Q、key 和 value 打包成矩阵 K 和 V 同时计算。"
+              },
+              {
+                "type": "source",
+                "ref": [
+                  {
+                    "page_id": "page-4"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "content": "Multi-head attention（多头注意力）的设计动机是什么？",
+            "id": "q6",
+            "title": "多头注意力的设计动机",
+            "type": "single-choice",
+            "options": [
+              {
+                "id": "heads",
+                "label": "通过多个投影并行关注不同表示子空间"
+              },
+              {
+                "id": "recurrence",
+                "label": "通过多次循环逐步更新隐状态"
+              },
+              {
+                "id": "conv",
+                "label": "通过多次卷积扩大感受野"
+              },
+              {
+                "id": "scale",
+                "label": "通过缩放因子抵消 softmax 饱和"
+              }
+            ],
+            "topics": [
+              "多头注意力"
+            ],
+            "evidence": [
+              {
+                "type": "predicate",
+                "subject": "Multi-Head Attention",
+                "predicate": "事实",
+                "object": "多头注意力允许模型共同关注来自不同位置、不同表示子空间的信息；使用单个注意力头时，平均会抑制这一点。"
+              }
+            ]
+          },
+          {
+            "content": "请选择 Transformer 中编码器/解码器各层结构明确包含的组件。",
+            "id": "q7",
+            "title": "层内组件",
+            "type": "multiple-choice",
+            "options": [
+              {
+                "id": "mha",
+                "label": "multi-head self-attention"
+              },
+              {
+                "id": "ffn",
+                "label": "position-wise 全连接前馈网络"
+              },
+              {
+                "id": "res",
+                "label": "残差连接与 layer normalization"
+              },
+              {
+                "id": "rnn",
+                "label": "循环神经网络层"
+              }
+            ],
+            "topics": [
+              "编码器结构"
+            ],
+            "evidence": [
+              {
+                "type": "predicate",
+                "subject": "Transformer",
+                "predicate": "事实",
+                "object": "编码器由 N = 6 个相同结构的层堆叠而成，每层有两个子层：第一是一个 multi-head self-attention 机制，第二是一个简单的 position-wise 全连接前馈网络。"
+              },
+              {
+                "type": "predicate",
+                "subject": "Transformer",
+                "predicate": "事实",
+                "object": "编码器与解码器的每个子层外围均采用残差连接，随后进行 layer normalization，即每个子层的输出为 LayerNorm(x + Sublayer(x))，其中 Sublayer(x) 为子层自身实现的函数；为便于残差连接，模型中所有子层以及 embedding 层均产生维度 dmodel = 512 的输出。"
+              }
+            ]
+          },
+          {
+            "content": "请选择关于 scaled dot-product attention 与 additive attention 的正确描述。",
+            "id": "q8",
+            "title": "两种注意力函数的比较",
+            "type": "multiple-choice",
+            "options": [
+              {
+                "id": "complexity",
+                "label": "两者理论复杂度相似"
+              },
+              {
+                "id": "faster",
+                "label": "点积注意力在实践中更快且更省空间"
+              },
+              {
+                "id": "add_large_dk",
+                "label": "当 dk 较大时 additive attention 优于无缩放的点积注意力"
+              },
+              {
+                "id": "no_softmax",
+                "label": "additive attention 不需要 softmax 归一化"
+              }
+            ],
+            "topics": [
+              "注意力机制比较"
+            ],
+            "evidence": [
+              {
+                "type": "predicate",
+                "subject": "Scaled Dot-Product Attention",
+                "predicate": "事实",
+                "object": "第 3.2.1 节：两种最常用的注意力函数是 additive attention [2] 和 dot-product (multi-plicative) attention；点积注意力与其算法相同，仅相差缩放因子 1/√dk；两者理论复杂度相似，但点积注意力在实践中更快且更省空间，因为可用高度优化的矩阵乘法代码实现。"
+              }
+            ]
+          },
+          {
+            "content": "请根据原文解释：为什么缩放因子 1/√dk 被引入，以及这一选择是否已经经过验证？",
+            "id": "q9",
+            "title": "缩放因子的依据",
+            "type": "text",
+            "multiline": true,
+            "placeholder": "简要说明原理及作者的不确定性",
+            "topics": [
+              "注意力缩放"
+            ],
+            "evidence": [
+              {
+                "type": "predicate",
+                "subject": "Scaled Dot-Product Attention",
+                "predicate": "事实",
+                "object": "缩放因子 1/√dk 的选择依据（作者推测，未验证）：对较大的 dk，点积幅值变大，将 softmax 函数推入梯度极小的区域；为抵消这一效应，作者将点积乘以 1/√dk。"
+              }
+            ]
+          },
+          {
+            "content": "请根据原文说明解码器中对 self-attention 子层所做的 masking 修改，以及输出 embedding 右移一个位置的目的。\n\n![解码器自注意力位置掩码示意图](question:decoder-mask)",
+            "id": "q10",
+            "title": "解码器 masking 与输出右移",
+            "type": "text",
+            "multiline": true,
+            "placeholder": "简要说明两者的作用",
+            "topics": [
+              "解码器掩码"
+            ],
+            "evidence": [
+              {
+                "type": "predicate",
+                "subject": "Transformer",
+                "predicate": "事实",
+                "object": "解码器中对 self-attention 子层进行修改以防止各位置关注到后续位置；该 masking 结合输出 embeddings 右移一个位置，保证位置 i 的预测只依赖小于 i 的已知输出。"
+              }
+            ],
+            "images": [
+              {
+                "id": "decoder-mask",
+                "alt": "解码器自注意力位置掩码示意：蓝色允许访问，浅灰色屏蔽；仅用五个位置展示模式。",
+                "format": "svg",
+                "data": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"380\" viewBox=\"0 0 400 380\"><rect width=\"400\" height=\"380\" rx=\"12\" fill=\"#ffffff\"/><g font-family=\"sans-serif\" font-size=\"14\" fill=\"#394150\"><text x=\"210\" y=\"26\" text-anchor=\"middle\">Key position</text><text x=\"22\" y=\"192\" text-anchor=\"middle\" transform=\"rotate(-90 22 192)\">Query position</text><text x=\"111\" y=\"56\" text-anchor=\"middle\">1</text><text x=\"66\" y=\"101\" text-anchor=\"middle\">1</text><text x=\"161\" y=\"56\" text-anchor=\"middle\">2</text><text x=\"66\" y=\"151\" text-anchor=\"middle\">2</text><text x=\"211\" y=\"56\" text-anchor=\"middle\">3</text><text x=\"66\" y=\"201\" text-anchor=\"middle\">3</text><text x=\"261\" y=\"56\" text-anchor=\"middle\">4</text><text x=\"66\" y=\"251\" text-anchor=\"middle\">4</text><text x=\"311\" y=\"56\" text-anchor=\"middle\">5</text><text x=\"66\" y=\"301\" text-anchor=\"middle\">5</text><rect x=\"88\" y=\"72\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"138\" y=\"72\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#edf0f2\"/><rect x=\"188\" y=\"72\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#edf0f2\"/><rect x=\"238\" y=\"72\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#edf0f2\"/><rect x=\"288\" y=\"72\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#edf0f2\"/><rect x=\"88\" y=\"122\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"138\" y=\"122\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"188\" y=\"122\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#edf0f2\"/><rect x=\"238\" y=\"122\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#edf0f2\"/><rect x=\"288\" y=\"122\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#edf0f2\"/><rect x=\"88\" y=\"172\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"138\" y=\"172\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"188\" y=\"172\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"238\" y=\"172\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#edf0f2\"/><rect x=\"288\" y=\"172\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#edf0f2\"/><rect x=\"88\" y=\"222\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"138\" y=\"222\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"188\" y=\"222\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"238\" y=\"222\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"288\" y=\"222\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#edf0f2\"/><rect x=\"88\" y=\"272\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"138\" y=\"272\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"188\" y=\"272\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"238\" y=\"272\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"288\" y=\"272\" width=\"46\" height=\"46\" rx=\"4\" fill=\"#3976b9\"/><rect x=\"94\" y=\"344\" width=\"14\" height=\"14\" rx=\"2\" fill=\"#3976b9\"/><text x=\"116\" y=\"356\">Allowed</text><rect x=\"220\" y=\"344\" width=\"14\" height=\"14\" rx=\"2\" fill=\"#edf0f2\"/><text x=\"242\" y=\"356\">Masked</text></g></svg>"
+              }
+            ]
+          }
+        ],
+        "title": "Transformer 理解测评"
+      },
+      "answers": {
+        "q1": true,
+        "q3": true,
+        "q4": "attention",
+        "q6": "heads"
+      },
+      "evaluation": {
+        "answered": 4,
+        "unanswered": 6,
+        "items": [
+          {
+            "question_id": "q1",
+            "understanding": "correct",
+            "feedback": "正确。原文明确指出 Transformer 是基于注意力机制、摒弃循环与卷积的序列转导模型，核心主张成立。",
+            "correct_answer": true
+          },
+          {
+            "question_id": "q3",
+            "understanding": "needs_review",
+            "feedback": "不正确。缩放因子 1/√dk 的作用是将点积幅值变小，而不是变大；原文称对较大 dk，点积幅值变大会使 softmax 进入梯度极小区域，因此将点积乘以 1/√dk 以抵消这一效应。",
+            "correct_answer": false
+          },
+          {
+            "question_id": "q4",
+            "understanding": "correct",
+            "feedback": "正确。原文主张 Transformer 完全基于注意力机制、摒弃循环与卷积，并将输入输出间的全局依赖绘制为常数操作次数，这是核心设计思路。",
+            "correct_answer": "attention"
+          },
+          {
+            "question_id": "q6",
+            "understanding": "correct",
+            "feedback": "正确。原文说明不用单个 dmodel 维的注意力函数，而是将 Q/K/V 用不同学习到的线性投影投影 h 次，并行在每个投影版本上执行注意力，从而允许模型同时关注不同表示子空间。",
+            "correct_answer": "heads"
+          }
+        ],
+        "summary": "重点复习缩放因子的方向：1/√dk 是将点积幅值变小、避免 softmax 进入梯度极小区域；作者对此的依据是推测而未验证。整体架构主张与多头注意力动机理解正确。"
+      }
+    }
+  },
+  "next_task_id": 4
+}

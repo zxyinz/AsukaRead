@@ -1,0 +1,2390 @@
+[
+    {
+        "subject": "article",
+        "predicate": "类型",
+        "object": "文章",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+                    "end_context": "dispensing with recurrence and convolutions entirely."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "名称",
+        "object": "Attention Is All You Need",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "# Attention Is All You Need",
+                    "end_context": "based solely on attention mechanisms, dispensing with recurrence and convolutions entirely."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "描述",
+        "object": "NIPS 2017 论文，提出 Transformer：完全基于注意力机制、摒弃循环与卷积的序列转导模型架构；在 WMT 2014 English-to-German 任务取得 28.4 BLEU，在 English-to-French 任务取得 41.8 BLEU（单模型 SOTA）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms",
+                    "end_context": "a small fraction of the training costs of the best models from the literature."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "来源",
+        "object": "发表于 31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA；arXiv:1706.03762v5 [cs.CL] 6 Dec 2017。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.",
+                    "end_context": "6 Dec 2017"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "来源",
+        "object": "作者：Ashish Vaswani, Noam Shazeer, Llion Jones, Niki Parmar, Jakob Uszkoreit, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin（Google Brain / Google Research / University of Toronto；标注为同等贡献，署名顺序随机）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "Ashish Vaswani",
+                    "end_context": "illia.polosukhin@gmail.com"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "事实",
+        "object": "WMT 2014 English-to-German 翻译任务上取得 28.4 BLEU，较此前最佳结果（包括 ensembles）高出 2 BLEU 以上。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task",
+                    "end_context": "by over 2 BLEU."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "事实",
+        "object": "WMT 2014 English-to-French 翻译任务上取得单模型 SOTA 41.8 BLEU，在 8 块 GPU 上训练 3.5 天，训练成本仅为文献中最佳模型的一小部分。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "our model establishes a new single-model state-of-the-art BLEU score of 41.8",
+                    "end_context": "a small fraction of the training costs of the best models from the literature."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "事实",
+        "object": "摘要声称 Transformer 能很好地泛化到其他任务，并成功应用于英语成分句法分析（大训练数据与有限训练数据两种设置）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "We show that the Transformer generalizes well to other tasks",
+                    "end_context": "both with large and limited training data."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "序列转导中的顺序计算约束",
+        "predicate": "类型",
+        "object": "研究问题",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "This inherently sequential nature precludes parallelization within training examples",
+                    "end_context": "as memory constraints limit batching across examples."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "序列转导中的顺序计算约束",
+        "predicate": "名称",
+        "object": "序列转导中的顺序计算约束",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "This inherently sequential nature precludes parallelization within training examples",
+                    "end_context": "as memory constraints limit batching across examples."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "序列转导中的顺序计算约束",
+        "predicate": "描述",
+        "object": "本文提出的研究问题：循环模型沿输入输出序列的符号位置逐步计算，其固有的顺序性阻碍训练样本内并行化，且在更长序列上因内存限制无法跨样本批量而更为关键；注意力机制虽可建模与距离无关的依赖，但几乎所有工作仍将其与循环网络结合使用，顺序计算的根本约束依然存在。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "Recurrent models typically factor computation along the symbol positions",
+                    "end_context": "used in conjunction with a recurrent network."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "序列转导中的顺序计算约束",
+        "predicate": "事实",
+        "object": "第 1 节：循环模型通常沿输入输出序列的符号位置分解计算，将位置对齐到计算时间的步骤，生成隐状态序列 ht，作为前一隐状态 ht−1 与位置 t 输入的函数。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "Recurrent models typically factor computation along the symbol positions",
+                    "end_context": "and the input for position t."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "序列转导中的顺序计算约束",
+        "predicate": "事实",
+        "object": "这种固有的顺序性阻碍训练样本内的并行化，在更长序列上变得关键，因为内存限制阻碍跨样本批量。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "This inherently sequential nature precludes parallelization",
+                    "end_context": "as memory constraints limit batching across examples."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "序列转导中的顺序计算约束",
+        "predicate": "事实",
+        "object": "近期工作通过 factorization tricks [21] 和 conditional computation [32] 取得显著的计算效率改进，但顺序计算的根本约束仍然存在。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "Recent work has achieved significant improvements in computational efficiency",
+                    "end_context": "The fundamental constraint of sequential computation, however, remains."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "序列转导中的顺序计算约束",
+        "predicate": "事实",
+        "object": "注意力机制已成为各类任务序列建模与转导模型不可或缺的组成部分，允许建模与距离无关的依赖，但几乎所有情形下仍与循环网络结合使用。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "Attention mechanisms have become an integral part",
+                    "end_context": "used in conjunction with a recurrent network."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "序列转导中的顺序计算约束",
+        "predicate": "事实",
+        "object": "本文因此提出 Transformer：摒弃循环、完全依赖注意力机制在输入输出间绘制全局依赖的模型架构，允许显著更多并行化，在 8 块 P100 GPU 上训练少至 12 小时即可达到新的翻译质量最高水平。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "In this work we propose the Transformer, a model architecture eschewing recurrence",
+                    "end_context": "after being trained for as little as twelve hours on eight P100 GPUs."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "LSTM/GRU 序列建模",
+        "predicate": "类型",
+        "object": "研究工作",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "Recurrent neural networks, long short-term memory",
+                    "end_context": "state of the art approaches in sequence modeling and"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "LSTM/GRU 序列建模",
+        "predicate": "名称",
+        "object": "LSTM/GRU 序列建模",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "Recurrent neural networks, long short-term memory",
+                    "end_context": "state of the art approaches in sequence modeling and"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "LSTM/GRU 序列建模",
+        "predicate": "描述",
+        "object": "以 LSTM [13]（Hochreiter & Schmidhuber, 1997）与 GRU [7]（Chung et al., 2014）为代表的循环序列建模方法；本文第 1 节指出其已被 firmly established 为序列建模与转导问题（语言建模、机器翻译等）的 state of the art 方法。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "Recurrent neural networks, long short-term memory",
+                    "end_context": "state of the art approaches in sequence modeling and"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "LSTM/GRU 序列建模",
+        "predicate": "事实",
+        "object": "第 1 节：循环神经网络，特别是 LSTM [13] 和 GRU [7] 神经网络，已被 firmly established 为序列建模与转导问题（如语言建模和机器翻译）的 state of the art 方法。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "Recurrent neural networks, long short-term memory",
+                    "end_context": "state of the art approaches in sequence modeling and"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "LSTM/GRU 序列建模",
+        "predicate": "事实",
+        "object": "第 1 节：此后大量工作持续推动循环语言模型与 encoder-decoder 架构的边界 [38, 24, 15]；近期工作通过 factorization tricks [21] 和 conditional computation [32] 改进计算效率。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "Numerous efforts have since continued to push the boundaries",
+                    "end_context": "while also improving model performance in case of the latter."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "基于注意力机制的 Transformer 架构",
+        "predicate": "类型",
+        "object": "研究结论",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+                    "end_context": "requiring significantly less time to train."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "基于注意力机制的 Transformer 架构",
+        "predicate": "名称",
+        "object": "基于注意力机制的 Transformer 架构",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+                    "end_context": "requiring significantly less time to train."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "基于注意力机制的 Transformer 架构",
+        "predicate": "描述",
+        "object": "作者核心主张：完全基于注意力机制的模型架构（Transformer）在两个机器翻译任务上取得更高质量，同时更具并行性且训练时间显著减少；摘要称其在 WMT 2014 EN-DE 取得 28.4 BLEU（较此前最佳含 ensembles 高 2 BLEU 以上）、EN-FR 取得 41.8 BLEU 单模型 SOTA。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "Experiments on two machine translation tasks show these models to be superior in quality",
+                    "end_context": "requiring significantly less time to train."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "基于注意力机制的 Transformer 架构",
+        "predicate": "事实",
+        "object": "摘要主张：在两个机器翻译任务上，该模型在质量上更优，同时更具并行性且训练时间显著减少。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-1",
+                    "start_context": "Experiments on two machine translation tasks show these models to be superior in quality",
+                    "end_context": "requiring significantly less time to train."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "基于注意力机制的 Transformer 架构",
+        "predicate": "事实",
+        "object": "第 2 节主张：据作者所知，Transformer 是第一个完全依赖自注意力计算输入输出表示、不使用序列对齐 RNN 或卷积的转导模型。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "To the best of our knowledge, however, the Transformer is the first transduction model relying entirely on self-attention",
+                    "end_context": "without using sequence-aligned RNNs or convolution."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "基于注意力机制的 Transformer 架构",
+        "predicate": "事实",
+        "object": "第 7 节结论：对翻译任务，Transformer 可比基于循环或卷积层的架构训练显著更快；在 WMT 2014 EN-DE 与 EN-FR 上取得新的 state of the art，EN-DE 上最佳模型甚至超过所有此前报告的 ensembles。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "For translation tasks, the Transformer can be trained significantly faster than architectures based on recurrent or convolutional layers.",
+                    "end_context": "we achieve a new state of the art."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "基于注意力机制的 Transformer 架构",
+        "predicate": "确定性",
+        "object": "作者主张；其质量与并行性优势由第 6 节实验证据支持（newstest2014 BLEU 与训练成本比较，Table 2），但摘要未报告统计显著性检验。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "the big transformer model (Transformer (big) in Table",
+                    "end_context": "establishing a new state-of-the-art BLEU score of 28.4."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "GNMT (Wu et al., 2016, [38])",
+        "predicate": "类型",
+        "object": "研究工作",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "Numerous efforts have since continued to push the boundaries of recurrent language models and encoder-decoder architectures",
+                    "end_context": "while also improving model performance in case of the latter."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "GNMT (Wu et al., 2016, [38])",
+        "predicate": "名称",
+        "object": "GNMT (Wu et al., 2016, [38])",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "Numerous efforts have since continued to push the boundaries of recurrent language models and encoder-decoder architectures",
+                    "end_context": "while also improving model performance in case of the latter."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "GNMT (Wu et al., 2016, [38])",
+        "predicate": "描述",
+        "object": "Google 的神经机器翻译系统（Wu et al., 2016, arXiv:1609.08144），本文引用其作为循环语言模型与 encoder-decoder 架构的持续推动工作；本文沿用其 word-piece 词表与 beam search 长度惩罚 α=0.6 设置，并在 Table 2 中作为比较基线（GNMT + RL 及 GNMT + RL Ensemble）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "Numerous efforts have since continued to push the boundaries of recurrent language models and encoder-decoder architectures",
+                    "end_context": "while also improving model performance in case of the latter."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "GNMT (Wu et al., 2016, [38])",
+        "predicate": "事实",
+        "object": "第 1 节：此后大量工作持续推动循环语言模型与 encoder-decoder 架构的边界，引用 [38, 24, 15]。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "Numerous efforts have since continued to push the boundaries of recurrent language models and encoder-decoder architectures",
+                    "end_context": "while also improving model performance in case of the latter."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "GNMT (Wu et al., 2016, [38])",
+        "predicate": "事实",
+        "object": "本文 EN-FR 训练数据划分 32000 word-piece 词表 [38]，beam search 长度惩罚 α=0.6 [38]。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-7",
+                    "start_context": "we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary",
+                    "end_context": "32000 word-piece vocabulary"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "GNMT (Wu et al., 2016, [38])",
+        "predicate": "事实",
+        "object": "Table 2 比较：GNMT + RL 在 EN-DE 24.6 BLEU（训练成本 2.3·10^19 FLOPs）、EN-FR 39.92（1.4·10^20 FLOPs）；GNMT + RL Ensemble 为 26.30 / 41.16（1.8·10^20 / 1.1·10^21 FLOPs）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "GNMT + RL",
+                    "end_context": "24.6 | 39.92"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "ConvS2S (Gehring et al., 2017, [9])",
+        "predicate": "类型",
+        "object": "研究工作",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU",
+                    "end_context": "computing hidden representations in parallel for all input and output positions."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "ConvS2S (Gehring et al., 2017, [9])",
+        "predicate": "名称",
+        "object": "ConvS2S (Gehring et al., 2017, [9])",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU",
+                    "end_context": "computing hidden representations in parallel for all input and output positions."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "ConvS2S (Gehring et al., 2017, [9])",
+        "predicate": "描述",
+        "object": "Gehring 等 (2017) 的卷积序列到序列学习（arXiv:1705.03122），本文引用其作为减少顺序计算目标的卷积基本构建块方法，关联任意两位置所需操作数随距离线性增长；本文还在位置编码选择（[9] 的 learned/fixed 位置嵌入）及 Table 2 基线（ConvS2S 与其 Ensemble）中引用该工作。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU",
+                    "end_context": "This makes it more difficult to learn dependencies between distant positions"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "ConvS2S (Gehring et al., 2017, [9])",
+        "predicate": "事实",
+        "object": "第 2 节：减少顺序计算的目标也构成 ConvS2S [9] 等工作的基础，其使用卷积神经网络作为基本构建块，并行计算所有输入输出位置的隐表示；关联两个任意位置信号所需操作数随位置间距离线性增长，使学习远距离依赖更困难。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU",
+                    "end_context": "This makes it more difficult to learn dependencies between distant positions"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "ConvS2S (Gehring et al., 2017, [9])",
+        "predicate": "事实",
+        "object": "Table 2 比较：ConvS2S 在 EN-DE 25.16 BLEU（训练成本 9.6·10^18 FLOPs）、EN-FR 40.46（1.5·10^20 FLOPs）；ConvS2S Ensemble 为 26.36 / 41.29（7.7·10^19 / 1.2·10^21 FLOPs）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "25.16 | 40.46",
+                    "end_context": "ConvS2S Ensemble"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "ByteNet (Kalchbrenner et al., 2017, [18])",
+        "predicate": "类型",
+        "object": "研究工作",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU",
+                    "end_context": "computing hidden representations in parallel for all input and output positions."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "ByteNet (Kalchbrenner et al., 2017, [18])",
+        "predicate": "名称",
+        "object": "ByteNet (Kalchbrenner et al., 2017, [18])",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU",
+                    "end_context": "This makes it more difficult to learn dependencies between distant positions"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "ByteNet (Kalchbrenner et al., 2017, [18])",
+        "predicate": "描述",
+        "object": "Kalchbrenner 等 (2017) 的 Neural machine translation in linear time（arXiv:1610.10099），本文引用其作为以卷积为基本构建块、并行计算所有位置隐表示的减少顺序计算工作，关联两位置所需操作数随位置间距离对数增长；Table 2 中作为比较基线（EN-DE 23.75 BLEU）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU",
+                    "end_context": "This makes it more difficult to learn dependencies between distant positions"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "ByteNet (Kalchbrenner et al., 2017, [18])",
+        "predicate": "事实",
+        "object": "第 2 节：关联两个任意输入或输出位置信号所需操作数随位置间距离对数增长（线性增长对应 ConvS2S），这使学习远距离依赖更加困难；Transformer 将其缩减为常数次操作。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "linearly for ConvS2S and logarithmically for ByteNet",
+                    "end_context": "an effect we counteract with Multi-Head Attention"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Neural GPU / Extended Neural GPU (Kaiser et al., [16][17])",
+        "predicate": "类型",
+        "object": "研究工作",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU",
+                    "end_context": "computing hidden representations in parallel for all input and output positions."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Neural GPU / Extended Neural GPU (Kaiser et al., [16][17])",
+        "predicate": "名称",
+        "object": "Neural GPU / Extended Neural GPU (Kaiser et al., [16][17])",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU",
+                    "end_context": "This makes it more difficult to learn dependencies between distant positions"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Neural GPU / Extended Neural GPU (Kaiser et al., [16][17])",
+        "predicate": "描述",
+        "object": "Kaiser 等的工作：Neural GPUs learn algorithms（ICLR 2016, [17]）与 Can active memory replace attention?（NIPS 2016, [16]）；本文第 2 节引用其作为减少顺序计算目标的基础，并说明将讨论 Transformer 相对 [17, 18] 与 [9] 等模型的优势。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU",
+                    "end_context": "This makes it more difficult to learn dependencies between distant positions"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "additive attention (Bahdanau et al., 2014, [2])",
+        "predicate": "类型",
+        "object": "研究工作",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "The two most commonly used attention functions are additive attention",
+                    "end_context": "and dot-product (multi-plicative) attention."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "additive attention (Bahdanau et al., 2014, [2])",
+        "predicate": "名称",
+        "object": "additive attention (Bahdanau et al., 2014, [2])",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "The two most commonly used attention functions are additive attention",
+                    "end_context": "and dot-product (multi-plicative) attention."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "additive attention (Bahdanau et al., 2014, [2])",
+        "predicate": "描述",
+        "object": "Bahdanau, Cho & Bengio (2014) 提出的注意力机制（Neural machine translation by jointly learning to align and translate, CoRR abs/1409.0473）；本文第 3.2.1 节将其与 dot-product (multi-plicative) attention 并列为最常用的两种注意力函数，指出 additive attention 使用带单隐藏层的前馈网络计算兼容性函数，且在 dk 较大时其表现优于无缩放的 dot-product attention [3]。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "The two most commonly used attention functions are additive attention",
+                    "end_context": "and dot-product (multi-plicative) attention."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "additive attention (Bahdanau et al., 2014, [2])",
+        "predicate": "事实",
+        "object": "第 3.2.1 节：additive attention [2] 与 dot-product (multi-plicative) attention 是最常用的两种注意力函数；additive attention 使用带单隐藏层的前馈网络计算兼容性函数；两者理论复杂度相似，但点积注意力在实践中更快且更省空间，因为可用高度优化的矩阵乘法代码实现。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "The two most commonly used attention functions are additive attention",
+                    "end_context": "since it can be implemented using highly optimized matrix multiplication code."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "additive attention (Bahdanau et al., 2014, [2])",
+        "predicate": "事实",
+        "object": "第 3.2.1 节引 [3]：当 dk 较小时两种机制表现相似，而对较大 dk，additive attention 优于无缩放的 dot-product attention；本文据此对点积乘以 1/√dk 缩放，以抵消大 dk 时点积幅值过大、softmax 进入梯度极小区域的问题。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "While for small values of dk the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of dk",
+                    "end_context": "we scale the dot products by"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "additive attention (Bahdanau et al., 2014, [2])",
+        "predicate": "事实",
+        "object": "第 3.2.3 节：Transformer 的 encoder-decoder attention 层中，queries 来自上一解码器层、memory keys 和 values 来自编码器输出，这模仿了序列到序列模型中典型的 encoder-decoder 注意力机制，如 [38, 2, 9]。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-5",
+                    "start_context": "This mimics the typical encoder-decoder attention mechanisms",
+                    "end_context": "attention mechanisms in sequence-to-sequence models"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer",
+        "predicate": "类型",
+        "object": "方法",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-3",
+                    "start_context": "The encoder is composed of a stack of N = 6 identical layers",
+                    "end_context": "produce outputs of dimension dmodel = 512."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer",
+        "predicate": "名称",
+        "object": "Transformer",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-3",
+                    "start_context": "The encoder is composed of a stack of N = 6 identical layers",
+                    "end_context": "produce outputs of dimension dmodel = 512."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer",
+        "predicate": "描述",
+        "object": "一种基于 encoder-decoder 结构的序列转导模型：编码器与解码器均由堆叠的 self-attention 和 point-wise 全连接层构成，完全依赖注意力机制、摈弃循环与卷积；编码器为 N = 6 层相同结构的堆叠，解码器额外插入一个对编码器输出执行 multi-head attention 的子层。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-3",
+                    "start_context": "The encoder is composed of a stack of N = 6 identical layers",
+                    "end_context": "produce outputs of dimension dmodel = 512."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer",
+        "predicate": "事实",
+        "object": "编码器由 N = 6 个相同结构的层堆叠而成，每层有两个子层：第一是一个 multi-head self-attention 机制，第二是一个简单的 position-wise 全连接前馈网络。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-3",
+                    "start_context": "The encoder is composed of a stack of N = 6 identical layers",
+                    "end_context": "position-wise fully connected feed-forward network."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer",
+        "predicate": "事实",
+        "object": "编码器与解码器的每个子层外围均采用残差连接，随后进行 layer normalization，即每个子层的输出为 LayerNorm(x + Sublayer(x))，其中 Sublayer(x) 为子层自身实现的函数；为便于残差连接，模型中所有子层以及 embedding 层均产生维度 dmodel = 512 的输出。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-3",
+                    "start_context": "We employ a residual connection",
+                    "end_context": "the function implemented by the sub-layer itself."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer",
+        "predicate": "事实",
+        "object": "解码器同样由 N = 6 个相同层堆叠而成；除编码器每层的两个子层外，解码器插入第三个子层，对编码器堆栈的输出执行 multi-head attention。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-3",
+                    "start_context": "The decoder is also composed of a stack of N = 6 identical layers",
+                    "end_context": "which performs multi-head attention over the output of the encoder stack."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer",
+        "predicate": "事实",
+        "object": "解码器中对 self-attention 子层进行修改以防止各位置关注到后续位置；该 masking 结合输出 embeddings 右移一个位置，保证位置 i 的预测只依赖小于 i 的已知输出。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-3",
+                    "start_context": "We also modify the self-attention sub-layer in the decoder stack",
+                    "end_context": "can depend only on the known outputs at positions less than i."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Self-attention (intra-attention)",
+        "predicate": "类型",
+        "object": "概念",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "Self-attention, sometimes called intra-attention is an attention mechanism relating different positions of a single sequence",
+                    "end_context": "in order to compute a representation of the sequence."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Self-attention (intra-attention)",
+        "predicate": "名称",
+        "object": "Self-attention (intra-attention)",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "Self-attention, sometimes called intra-attention is an attention mechanism relating different positions of a single sequence",
+                    "end_context": "in order to compute a representation of the sequence."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Self-attention (intra-attention)",
+        "predicate": "描述",
+        "object": "原文定义：self-attention（有时称 intra-attention）是一种关联单一序列不同位置以计算该序列表示的注意力机制；已成功用于阅读理解、抽象摘要、文本蕴含和学习任务无关的句表示等多种任务 [4, 27, 28, 22]。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-2",
+                    "start_context": "Self-attention, sometimes called intra-attention is an attention mechanism relating different positions of a single sequence",
+                    "end_context": "textual entailment and learning task-independent sentence representations"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Attention function",
+        "predicate": "类型",
+        "object": "概念",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-3",
+                    "start_context": "An attention function can be described as mapping a query and a set of key-value pairs to an output",
+                    "end_context": "compatibility function of the query with the corresponding key."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Attention function",
+        "predicate": "名称",
+        "object": "Attention function",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-3",
+                    "start_context": "An attention function can be described as mapping a query and a set of key-value pairs to an output",
+                    "end_context": "compatibility function of the query with the corresponding key."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Attention function",
+        "predicate": "描述",
+        "object": "原文定义：注意力函数可描述为将 query 与一组 key-value 对映射到输出的过程，query、keys、values 和输出均为向量；输出按值的加权和计算，分配给每个值的权重由 query 与对应 key 的兼容性函数计算。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-3",
+                    "start_context": "An attention function can be described as mapping a query and a set of key-value pairs to an output",
+                    "end_context": "compatibility function of the query with the corresponding key."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Scaled Dot-Product Attention",
+        "predicate": "类型",
+        "object": "方法",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "We call our particular attention",
+                    "end_context": "apply a softmax function to obtain the weights on the"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Scaled Dot-Product Attention",
+        "predicate": "名称",
+        "object": "Scaled Dot-Product Attention",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "We call our particular attention",
+                    "end_context": "apply a softmax function to obtain the weights on the"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Scaled Dot-Product Attention",
+        "predicate": "描述",
+        "object": "Transformer 采用的注意力函数：输入为维度 dk 的 queries 和 keys 以及维度 dv 的 values，计算查询与所有 key 的点积并除以 √dk，再对权重应用 softmax 函数，即 Attention(Q,K,V)=softmax(QK^T/√dk)V；实践中将一组查询打包成矩阵 Q、key 和 value 打包成矩阵 K 和 V 同时计算。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "The input consists of queries and keys of dimension",
+                    "end_context": "The keys and values are also packed together into matrices K and V"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Scaled Dot-Product Attention",
+        "predicate": "事实",
+        "object": "缩放因子 1/√dk 的选择依据（作者推测，未验证）：对较大的 dk，点积幅值变大，将 softmax 函数推入梯度极小的区域；为抵消这一效应，作者将点积乘以 1/√dk。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "We suspect that for large values of",
+                    "end_context": "we scale the dot products by"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Scaled Dot-Product Attention",
+        "predicate": "事实",
+        "object": "第 3.2.1 节：两种最常用的注意力函数是 additive attention [2] 和 dot-product (multi-plicative) attention；点积注意力与其算法相同，仅相差缩放因子 1/√dk；两者理论复杂度相似，但点积注意力在实践中更快且更省空间，因为可用高度优化的矩阵乘法代码实现。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "The two most commonly used attention functions are additive attention",
+                    "end_context": "since it can be implemented using highly optimized matrix multiplication code."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Multi-Head Attention",
+        "predicate": "类型",
+        "object": "方法",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "Instead of performing a single attention function with",
+                    "end_context": "resulting in the final values"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Multi-Head Attention",
+        "predicate": "名称",
+        "object": "Multi-Head Attention",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "Instead of performing a single attention function with",
+                    "end_context": "resulting in the final values"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Multi-Head Attention",
+        "predicate": "描述",
+        "object": "不使用单个 dmodel 维的注意力函数，而是将 queries、keys、values 用不同的、学习到的线性投影分别投影 h 次到 dk、dk 和 dv 维，在每个投影版本上并行执行注意力函数，得到 dv 维输出值，将其拼接并再次投影；即 MultiHead(Q,K,V)=Concat(head_1,...,head_h)W^O。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-4",
+                    "start_context": "Instead of performing a single attention function with",
+                    "end_context": "resulting in the final values"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Multi-Head Attention",
+        "predicate": "事实",
+        "object": "本文采用 h = 8 个并行注意力层（头），每个头使用 dk = dv = dmodel/h = 64；由于每个头的维度降低，总计算成本与全维度单头注意力相似。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-5",
+                    "start_context": "In this work we employ",
+                    "end_context": "similar to that of single-head attention with full dimensionality."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Multi-Head Attention",
+        "predicate": "事实",
+        "object": "多头注意力允许模型共同关注来自不同位置、不同表示子空间的信息；使用单个注意力头时，平均会抑制这一点。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-5",
+                    "start_context": "Multi-head attention allows the model to jointly attend to information from different representation subspaces",
+                    "end_context": "averaging inhibits this."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Multi-Head Attention",
+        "predicate": "事实",
+        "object": "投影参数为 W_i^Q ∈ R^{dmodel×dk}、W_i^K ∈ R^{dmodel×dk}、W_i^V ∈ R^{dmodel×dv}、W^O ∈ R^{hdv×dmodel}，其中 head_i = Attention(QW_i^Q, KW_i^K, VW_i^V)。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-5",
+                    "start_context": "Where the projections are parameter matrices",
+                    "end_context": "In this work we employ"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Position-wise Feed-Forward Networks",
+        "predicate": "类型",
+        "object": "方法",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-5",
+                    "start_context": "In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network",
+                    "end_context": "with a ReLU activation in between"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Position-wise Feed-Forward Networks",
+        "predicate": "名称",
+        "object": "Position-wise Feed-Forward Networks",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-5",
+                    "start_context": "In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network",
+                    "end_context": "with a ReLU activation in between"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Position-wise Feed-Forward Networks",
+        "predicate": "描述",
+        "object": "Transformer 编码器与解码器每层中除注意力子层外的组件：对每个位置分别且相同地应用的全连接前馈网络，由两次线性变换夹一个 ReLU 激活构成，即 FFN(x) = max(0, xW1+b1)W2+b2。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-5",
+                    "start_context": "In addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network",
+                    "end_context": "with a ReLU activation in between"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Position-wise Feed-Forward Networks",
+        "predicate": "事实",
+        "object": "虽然线性变换在不同位置间是相同的，但各层使用不同参数；这也可描述为两个 kernel size 为 1 的卷积；输入和输出的维度为 dmodel = 512，内层维度 dff = 2048。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-5",
+                    "start_context": "While the linear transformations are the same across different positions",
+                    "end_context": "the inner-layer has dimensionality"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Positional Encoding (sinusoidal)",
+        "predicate": "类型",
+        "object": "方法",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "tokens in the sequence. To this end, we add",
+                    "end_context": "so that the two can be summed."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Positional Encoding (sinusoidal)",
+        "predicate": "名称",
+        "object": "Positional Encoding (sinusoidal)",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "tokens in the sequence. To this end, we add",
+                    "end_context": "so that the two can be summed."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Positional Encoding (sinusoidal)",
+        "predicate": "描述",
+        "object": "由于模型不含循环和卷积，需注入关于序列中 token 相对或绝对位置的信息；本文使用不同频率的正弦与余弦函数作为位置编码，加到编码器与解码器堆栈底部的输入 embeddings，其维度与 embeddings 相同 dmodel，使两者可以相加。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "tokens in the sequence. To this end, we add",
+                    "end_context": "so that the two can be summed."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Positional Encoding (sinusoidal)",
+        "predicate": "事实",
+        "object": "位置编码使用不同频率的正弦与余弦函数：PE(pos,2i) = sin(pos/10000^{2i/dmodel})，PE(pos,2i+1) = cos(pos/10000^{2i/dmodel})，其中 pos 为位置、i 为维度；每个维度对应一个正弦函数，波长形成从 2π 到 10000·2π 的几何级数。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "In this work, we use sine and cosine functions of different frequencies",
+                    "end_context": "form a geometric progression from 2π to 10000 · 2π."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Positional Encoding (sinusoidal)",
+        "predicate": "事实",
+        "object": "作者选择该函数的理由（作者主张，以假设形式给出）：该函数可能使模型易于学习按相对位置进行关注，因为对任意固定偏移 k，PE(pos+k) 可表示为 PE(pos) 的线性函数。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "We chose this function because we hypothesized it would allow the model to easily learn to attend by relative positions",
+                    "end_context": "can be represented as a linear function of"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Positional Encoding (sinusoidal)",
+        "predicate": "事实",
+        "object": "作者也尝试过使用 learned positional embeddings [9]，发现两个版本产生几乎相同的结果（见 Table 3 行 (E)）；最终选择正弦版本，因为它可能允许模型外推到比训练期间遇到的更长的序列长度。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "We also experimented with using learned positional embeddings",
+                    "end_context": "longer than the ones encountered during training."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer 训练方法",
+        "predicate": "类型",
+        "object": "方法",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-7",
+                    "start_context": "This section describes the training regime for our models.",
+                    "end_context": "approximately 25000 source tokens and 25000 target tokens."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer 训练方法",
+        "predicate": "名称",
+        "object": "Transformer 训练方法",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-7",
+                    "start_context": "This section describes the training regime for our models.",
+                    "end_context": "approximately 25000 source tokens and 25000 target tokens."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer 训练方法",
+        "predicate": "描述",
+        "object": "第 5 节描述的训练方案：在 WMT 2014 English-German（约 450 万句对，BPE 编码，共享源目标词表约 37000 token）与 WMT 2014 English-French（3600 万句，32000 word-piece 词表）上训练，句对按近似序列长度分批，每批约 25000 源 token 和 25000 目标 token；在 8 块 NVIDIA P100 GPU 上训练；使用 Adam 优化器与预热学习率调度；并以 Residual Dropout 与 Label Smoothing 等进行正则化。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-7",
+                    "start_context": "This section describes the training regime for our models.",
+                    "end_context": "approximately 25000 source tokens and 25000 target tokens."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer 训练方法",
+        "predicate": "事实",
+        "object": "训练数据与分批：WMT 2014 English-German 数据集含约 450 万句对，句子用 byte-pair encoding [3] 编码，具有约 37000 token 的共享源目标词表；WMT 2014 English-French 数据集含 36M 句，拆分为 32000 word-piece 词表 [38]；句对按近似序列长度分批，每个训练批包含约 25000 源 token 和 25000 目标 token。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-7",
+                    "start_context": "We trained on the standard WMT 2014 English-German dataset",
+                    "end_context": "32000 word-piece vocabulary"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer 训练方法",
+        "predicate": "事实",
+        "object": "硬件与调度：模型在一台装有 8 块 NVIDIA P100 GPU 的机器上训练；base 模型每个训练步约 0.4 秒，共训练 100,000 步（12 小时）；big 模型每步 1.0 秒，共训练 300,000 步（3.5 天）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-7",
+                    "start_context": "We trained our models on one machine with 8 NVIDIA P100 GPUs",
+                    "end_context": "300,000 steps (3.5 days)."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer 训练方法",
+        "predicate": "事实",
+        "object": "优化器：Adam [20]，β1 = 0.9、β2 = 0.98、ε = 10^-9；学习率按 lrate = dmodel^{-0.5}·min(step_num^{-0.5}, step_num·warmup_steps^{-1.5}) 变化，即前 warmup_steps 个训练步线性增大学习率，之后按步数的平方根倒数成比例减小；warmup_steps = 4000。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-7",
+                    "start_context": "We used the Adam optimizer",
+                    "end_context": "proportionally to the inverse square root of the step number."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer 训练方法",
+        "predicate": "事实",
+        "object": "正则化（Residual Dropout）：对每个子层的输出应用 dropout [33]，然后再将其添加到子层输入并归一化；此外还向编码器与解码器堆栈中的 embeddings 与位置编码之和应用 dropout；对 base 模型使用 Pdrop = 0.1 的比率。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-7",
+                    "start_context": "Residual Dropout We apply dropout",
+                    "end_context": "we use a rate of Pdrop = 0.1."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "Transformer 训练方法",
+        "predicate": "事实",
+        "object": "正则化（Label Smoothing）：训练中采用值为 ls = 0.1 的 label smoothing [36]；这会损害 perplexity，因为模型学会更加不确定，但提高了准确率与 BLEU 分数。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "we employed label smoothing of value",
+                    "end_context": "but improves accuracy and BLEU score."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "类型",
+        "object": "评估",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "The Transformer achieves better BLEU scores than previous state-of-the-art models",
+                    "end_context": "at a fraction of the training cost."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "名称",
+        "object": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "The Transformer achieves better BLEU scores than previous state-of-the-art models",
+                    "end_context": "at a fraction of the training cost."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "描述",
+        "object": "第 6.1 节实验：在 WMT 2014 English-to-German 与 English-to-French 翻译任务上比较 Transformer（base 与 big）与文献中模型架构的翻译质量与训练成本，结果汇总于 Table 2（newstest2014 测试集 BLEU 与 FLOPs 训练成本）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "The Transformer achieves better BLEU scores than previous state-of-the-art models",
+                    "end_context": "at a fraction of the training cost."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "采用方法",
+        "object": "Transformer",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "The Transformer achieves better BLEU scores than previous state-of-the-art models",
+                    "end_context": "at a fraction of the training cost."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "评估对象",
+        "object": "Transformer",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "The Transformer achieves better BLEU scores than previous state-of-the-art models",
+                    "end_context": "at a fraction of the training cost."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "比较对象",
+        "object": "ByteNet (Kalchbrenner et al., 2017, [18])",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "The Transformer achieves better BLEU scores than previous state-of-the-art models",
+                    "end_context": "at a fraction of the training cost."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "比较对象",
+        "object": "GNMT (Wu et al., 2016, [38])",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "The Transformer achieves better BLEU scores than previous state-of-the-art models",
+                    "end_context": "at a fraction of the training cost."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "比较对象",
+        "object": "ConvS2S (Gehring et al., 2017, [9])",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "The Transformer achieves better BLEU scores than previous state-of-the-art models",
+                    "end_context": "at a fraction of the training cost."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "数据集",
+        "object": "WMT 2014 English-German 数据集，约 450 万句对，BPE 编码、共享源目标词表约 37000 token；WMT 2014 English-French 数据集，36M 句，32000 word-piece 词表。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-7",
+                    "start_context": "We trained on the standard WMT 2014 English-German dataset",
+                    "end_context": "32000 word-piece vocabulary"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "事实",
+        "object": "训练成本估计方式：将训练时间、所用 GPU 数与每块 GPU 持续单精度浮点能力的估计值相乘；作者使用 K80、K40、M40、P100 分别对应 2.8、3.7、6.0、9.5 TFLOPS。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "We estimate the number of floating point operations used to train a model",
+                    "end_context": "respectively."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "事实",
+        "object": "结果：Transformer (base model) 在 EN-DE 27.3 BLEU（训练成本 3.3·10^18 FLOPs）、EN-FR 38.1 BLEU；Transformer (big) 在 EN-DE 28.4 BLEU（2.3·10^19 FLOPs）、EN-FR 41.8 BLEU（Table 2）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "27.3 | 38.1",
+                    "end_context": "41.8"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "事实",
+        "object": "原文两处数字不一致：第 6.1 节正文称 WMT 2014 English-to-French 任务上 big 模型取得 41.0 BLEU，而摘要与 Table 2 均报 41.8 BLEU。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "our big model achieves a BLEU score of 41.0",
+                    "end_context": "at less than 1/4 the training cost"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "事实",
+        "object": "在 WMT 2014 English-to-German 任务上，big 模型（Table 2 中的 Transformer (big)）以超过 2.0 BLEU 优于此前报告的最佳模型（包括 ensembles），建立新的 state-of-the-art BLEU 分数 28.4；训练在 8 块 P100 GPU 上进行 3.5 天。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "On the WMT 2014 English-to-German translation task",
+                    "end_context": "establishing a new state-of-the-art BLEU score of 28.4."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "事实",
+        "object": "即使 base 模型也超越所有此前发布的模型与 ensembles，且训练成本仅为任何竞争性模型的一小部分。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "Even our base model surpasses all previously published models and ensembles",
+                    "end_context": "at a fraction of the training cost of any of the competitive models."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "事实",
+        "object": "在 WMT 2014 English-to-French 任务上，big 模型超越所有此前发布的单模型，训练成本不到此前 state-of-the-art 模型的 1/4；EN-FR 的 Transformer (big) 模型使用 dropout 率 Pdrop = 0.3 而非 0.1。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "our big model achieves a BLEU score of 41.0",
+                    "end_context": "instead of 0.3."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "实验设置",
+        "object": "推理设置：base 模型通过平均最后 5 个检查点得到单一模型（每 10 分钟写入一次）；big 模型平均最后 20 个检查点；使用 beam search，beam size 为 4，长度惩罚 α = 0.6；这些超参数在开发集上经实验选择；推理时最大输出长度设为输入长度 + 50，可能时提前终止。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "For the base models, we used a single model obtained by averaging the last 5 checkpoints",
+                    "end_context": "but terminate early when possible"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "类型",
+        "object": "评估",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "To evaluate the importance of different components of the Transformer, we varied our base model in different ways",
+                    "end_context": "measuring the change in performance on English-to-German translation on the development set"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "名称",
+        "object": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "To evaluate the importance of different components of the Transformer, we varied our base model in different ways",
+                    "end_context": "measuring the change in performance on English-to-German translation on the development set"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "描述",
+        "object": "第 6.2 节实验：通过以不同方式改变 base 模型来评估 Transformer 各组件的重要性，在 English-to-German 翻译开发集 newstest2013 上测量性能变化，使用第 6.1 节所述 beam search 但不做 checkpoint 平均；指标为 per-wordpiece PPL 与 BLEU（Table 3）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "To evaluate the importance of different components of the Transformer, we varied our base model in different ways",
+                    "end_context": "measuring the change in performance on English-to-German translation on the development set"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "评估对象",
+        "object": "Transformer",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "To evaluate the importance of different components of the Transformer, we varied our base model in different ways",
+                    "end_context": "measuring the change in performance on English-to-German translation on the development set"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "评估指标",
+        "object": "per-wordpiece PPL 与 BLEU，均按本文 byte-pair encoding 计 per-wordpiece，不应与 per-word perplexity 比较；newstest2013 开发集，BLEU 越高越好。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-9",
+                    "start_context": "All metrics are on the English-to-German translation development set, newstest2013",
+                    "end_context": "should not be compared to per-word perplexities."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "事实",
+        "object": "Table 3 行 (A)：在保持计算量不变的条件下改变注意力头数与 key/value 维度；单头注意力比最佳设置低 0.9 BLEU，且头数过多时质量也会下降。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "we vary the number of attention heads and the attention key and value dimensions, keeping the amount of computation constant",
+                    "end_context": "quality also drops off with too many heads."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "事实",
+        "object": "Table 3 行 (B)：减小注意力 key 维度 dk 会损害模型质量，这提示确定兼容性并不容易，比点积更复杂的兼容性函数可能有益。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-9",
+                    "start_context": "we observe that reducing the attention key size",
+                    "end_context": "may be beneficial."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "事实",
+        "object": "Table 3 行 (C) 与 (D)：如预期，更大的模型更好，dropout 对避免过拟合非常有用。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-9",
+                    "start_context": "We further observe in rows (C) and (D) that, as expected, bigger models are better",
+                    "end_context": "dropout is very helpful in avoiding over-fitting."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "事实",
+        "object": "Table 3 行 (E)：将 sinusoidal 位置编码替换为 learned positional embeddings [9]，观察到与 base 模型几乎相同的结果。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-9",
+                    "start_context": "we replace our sinusoidal positional encoding with learned positional embeddings",
+                    "end_context": "nearly identical results to the base model."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "类型",
+        "object": "评估",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-9",
+                    "start_context": "6.3 English Constituency Parsing",
+                    "end_context": "English constituency parsing"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "名称",
+        "object": "英语成分句法分析实验",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-9",
+                    "start_context": "6.3 English Constituency Parsing",
+                    "end_context": "English constituency parsing"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "描述",
+        "object": "第 6.3 节实验：在英语成分句法分析任务上检验 Transformer 的泛化能力；该任务输出受强结构约束且显著长于输入，且 RNN sequence-to-sequence 模型在小数据环境下未取得 state-of-the-art 结果 [37]；结果报告于 Table 4（WSJ Section 23 F1）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-9",
+                    "start_context": "6.3 English Constituency Parsing",
+                    "end_context": "English constituency parsing"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "评估对象",
+        "object": "Transformer",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-9",
+                    "start_context": "To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing",
+                    "end_context": "English constituency parsing"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "评估指标",
+        "object": "WSJ Section 23 上的 F1，越高越好（Table 4）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-9",
+                    "start_context": "The Transformer generalizes well to English constituency parsing (Results are on Section 23 of WSJ)",
+                    "end_context": "Results are on Section 23 of WSJ)"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "数据集",
+        "object": "Penn Treebank 的 Wall Street Journal (WSJ) 部分，约 40K 训练句（WSJ only 设置，16K token 词表）；半监督设置使用更大的高置信与 BerkleyParser 语料，约 17M 句 [37]，32K token 词表。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "We trained a 4-layer transformer with",
+                    "end_context": "a vocabulary of 32K tokens for the semi-supervised setting."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "实验设置",
+        "object": "训练 4 层 transformer，dmodel = 1024；仅在少量实验中在 Section 22 开发集上选择 dropout（注意力与残差）、学习率和 beam size，其余参数与 English-to-German base 翻译模型保持不变；推理时最大输出长度增加到输入长度 + 300；beam size 为 21、α = 0.3（WSJ only 与半监督两种设置）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "We performed only a small number of experiments to select the dropout, both attention and residual",
+                    "end_context": "for both WSJ only and the semi-supervised setting."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "采用方法",
+        "object": "Transformer",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "To evaluate the importance of different components of the Transformer, we varied our base model in different ways",
+                    "end_context": "no checkpoint averaging."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "比较对象",
+        "object": "Transformer",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "we varied our base model in different ways, measuring the change in performance on English-to-German translation on the development set, newstest2013",
+                    "end_context": "We used beam search as described in the previous section"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "采用方法",
+        "object": "Transformer",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "We trained a 4-layer transformer with",
+                    "end_context": "about 40K training sentences."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "比较对象",
+        "object": "Recurrent Neural Network Grammar (Dyer et al., 2016, [8])",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "with the exception of the Recurrent Neural Network Grammar",
+                    "end_context": "Recurrent Neural Network Grammar"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "事实",
+        "object": "结果：4 层 Transformer 在 WSJ only 设置取得 91.3 F1，半监督设置取得 92.7 F1（Table 4，WSJ Section 23）；尽管缺乏任务特定调优，其表现 surprisingly well，优于所有此前报告模型，仅低于 Dyer et al. (2016) 的 generative 方法（93.3 F1）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "despite the lack of task-specific tuning",
+                    "end_context": "with the exception of the Recurrent Neural Network Grammar"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "事实",
+        "object": "与 RNN sequence-to-sequence 模型 [37] 不同，Transformer 仅用 40K 句的 WSJ 训练集训练即超越 Berkeley-Parser [29]。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "In contrast to RNN sequence-to-sequence models",
+                    "end_context": "the Transformer outperforms the Berkeley-Parser"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "自注意力相对循环与卷积的计算特性",
+        "predicate": "类型",
+        "object": "研究结论",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "In this section we compare various aspects of self-attention layers to the recurrent and convolu",
+                    "end_context": "Motivating our use of self-attention we consider three desiderata."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "自注意力相对循环与卷积的计算特性",
+        "predicate": "名称",
+        "object": "自注意力相对循环与卷积的计算特性",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "In this section we compare various aspects of self-attention layers to the recurrent and convolu",
+                    "end_context": "Motivating our use of self-attention we consider three desiderata."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "自注意力相对循环与卷积的计算特性",
+        "predicate": "描述",
+        "object": "第 4 节结论：通过比较每层总计算复杂度、可并行化的计算量（顺序操作最少次数）与网络上远距离依赖的路径长度三个标准，self-attention 层以常数次顺序执行的操作连接所有位置，而 recurrent 层需要 O(n) 次顺序操作；当序列长度 n 小于表示维度 d 时，self-attention 层比 recurrent 层更快。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "In this section we compare various aspects of self-attention layers to the recurrent and convolu",
+                    "end_context": "Motivating our use of self-attention we consider three desiderata."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "自注意力相对循环与卷积的计算特性",
+        "predicate": "事实",
+        "object": "Table 1 比较：Self-Attention 每层复杂度 O(n²·d)、顺序操作 O(1)、最大路径长度 O(1)；Recurrent 为 O(n·d²)/O(n)/O(n)；Convolutional 为 O(k·n·d²)/O(1)/O(log_k(n))；Self-Attention (restricted，邻域大小 r) 为 O(r·n·d)/O(1)/O(n/r)。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations",
+                    "end_context": "the neighborhood in restricted self-attention."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "自注意力相对循环与卷积的计算特性",
+        "predicate": "事实",
+        "object": "在计算复杂度方面，当序列长度 n 小于表示维度 d 时，self-attention 层比 recurrent 层更快，而这是最先进机器翻译模型所用句子表示（如 word-piece [38] 和 byte-pair [31] 表示）最常见的情形。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "In terms of computational complexity, self-attention layers are faster than recurrent layers",
+                    "end_context": "representations used by state-of-the-art models in machine translations"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "自注意力相对循环与卷积的计算特性",
+        "predicate": "事实",
+        "object": "作者声称（未系统量化）：作为附带收益，self-attention 可能产生更可解释的模型；检查模型注意力分布发现，不仅单个注意力头明显学会执行不同任务，许多头还表现出与句子句法语义结构相关的行为。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-7",
+                    "start_context": "As side benefit, self-attention could yield more interpretable models.",
+                    "end_context": "related to the syntactic and semantic structure of the sentences."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "泛化到英语成分句法分析",
+        "predicate": "类型",
+        "object": "研究结论",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "show that despite the lack of task-specific tuning",
+                    "end_context": "with the exception of the Recurrent"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "泛化到英语成分句法分析",
+        "predicate": "名称",
+        "object": "泛化到英语成分句法分析",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "show that despite the lack of task-specific tuning",
+                    "end_context": "with the exception of the Recurrent"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "泛化到英语成分句法分析",
+        "predicate": "描述",
+        "object": "作者主张：Transformer 能很好地泛化到其他任务；在英语成分句法分析上，尽管缺乏任务特定调优，其表现 surprisingly well，在 WSJ only（91.3 F1）与半监督（92.7 F1）两种设置下优于除 Recurrent Neural Network Grammar 之外的所有此前报告模型。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "show that despite the lack of task-specific tuning",
+                    "end_context": "with the exception of the Recurrent"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "泛化到英语成分句法分析",
+        "predicate": "确定性",
+        "object": "作者主张，由 Table 4 实验结果支持（4 层 Transformer，dmodel = 1024，WSJ Section 23 F1：WSJ only 91.3、半监督 92.7）；但原文未报告统计显著性检验或多次运行的方差信息。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "despite the lack of task-specific tuning",
+                    "end_context": "with the exception of the Recurrent"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "影响",
+        "object": "代码公开：用于训练和评估模型的代码发布于 https://github.com/tensorflow/tensor2tensor（第 7 节）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "The code we used to train and evaluate our models is available at",
+                    "end_context": "tensor2tensor)."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "后续方向",
+        "object": "作者提出：对基于注意力的模型的未来感到兴奋，计划将其应用到其他任务（We are excited about the future of attention-based models and plan to apply them to other tasks）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "We are excited about the future of attention-based models and plan to apply them to other tasks.",
+                    "end_context": "plan to apply them to other tasks."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "后续方向",
+        "object": "作者提出：计划将 Transformer 扩展到涉及文本以外输入输出模态的问题。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "We plan to extend the Transformer to problems involving input and output modalities other than text",
+                    "end_context": "other than text"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "后续方向",
+        "object": "作者提出：研究 local、restricted attention 机制，以高效处理图像、音频和视频等大输入输出（第 7 节：investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "investigate local, restricted attention mechanisms",
+                    "end_context": "images, audio and video."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "后续方向",
+        "object": "作者提出：让生成 less sequential 是他们的另一个研究目标（Making generation less sequential is another research goals of ours，第 7 节）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "Making generation less sequential is another research goals of ours.",
+                    "end_context": "is another research goals of ours."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "后续方向",
+        "object": "作者提出（第 4 节）：为提升涉及非常长序列任务的计算性能，可将 self-attention 限制为仅考虑输入序列中以对应输出位置为中心的邻域（大小 r），这将使最大路径长度增至 O(n/r)；作者计划在未来工作中进一步研究该方法（We plan to investigate this approach further in future work）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "To improve computational performance for tasks involving very long sequences, self-attention could be restricted to considering only a neighborhood of size r in",
+                    "end_context": "a neighborhood of size r in"
+                },
+                {
+                    "page_id": "page-7",
+                    "start_context": "the input sequence centered around the respective output position",
+                    "end_context": "We plan to investigate this approach further in future work."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "支持结论",
+        "object": "基于注意力机制的 Transformer 架构",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests",
+                    "end_context": "at a fraction of the training cost."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "事实",
+        "object": "Table 2 与第 6.1 节证据支持该结论：Transformer (big) 在 EN-DE 取得 28.4 BLEU（较此前最佳含 ensembles 高 2.0 BLEU 以上）、EN-FR 取得 41.8 BLEU，且训练成本（EN-DE 2.3·10^19 FLOPs）为文献中最佳模型的一小部分。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "establishing a new state-of-the-art BLEU score of 28.4",
+                    "end_context": "at a fraction of the training cost of any of the competitive models."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "WMT 2014 机器翻译实验（EN-DE / EN-FR）",
+        "predicate": "确定性",
+        "object": "实验证据支持（newstest2014 BLEU 与 FLOPs 训练成本比较，Table 2）；但原文未报告统计显著性检验，且 EN-FR 结果存在正文 41.0 与摘要/Table 2 41.8 两处数字不一致。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "our big model achieves a BLEU score of 41.0",
+                    "end_context": "at less than 1/4 the training cost"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "支持结论",
+        "object": "基于注意力机制的 Transformer 架构",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "To evaluate the importance of different components of the Transformer, we varied our base model in different ways",
+                    "end_context": "development set, newstest2013."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "事实",
+        "object": "消融证据支持的具体组件主张：单头注意力比最佳设置低 0.9 BLEU，且头数过多质量也下降；减小 dk 损害模型质量，提示比点积更复杂的兼容性函数可能有益；更大的模型更好，dropout 对避免过拟合非常有用；sinusoidal 与 learned positional embeddings 结果几乎相同（Table 3 行 (A)–(E)）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-9",
+                    "start_context": "we observe that reducing the attention key size",
+                    "end_context": "may be beneficial."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "模型变体消融实验（Table 3，newstest2013 开发集）",
+        "predicate": "确定性",
+        "object": "消融结论为原文实验报告（newstest2013 开发集，改变 base 模型各组件，使用 beam search 但不做 checkpoint 平均）；原文未报告各变体的统计显著性检验或重复运行方差。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-8",
+                    "start_context": "We used beam search as described in the previous section, but no checkpoint averaging.",
+                    "end_context": "no checkpoint averaging."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "支持结论",
+        "object": "泛化到英语成分句法分析",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "show that despite the lack of task-specific tuning",
+                    "end_context": "with the exception of the Recurrent"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "英语成分句法分析实验",
+        "predicate": "事实",
+        "object": "确定性：泛化结论为实验证据支持（Table 4：4 层 Transformer，dmodel=1024，WSJ only 91.3 F1、半监督 92.7 F1），但原文未报告统计显著性检验或重复运行方差；比较基线含 Recurrent Neural Network Grammar（Dyer et al., 2016，generative，93.3 F1）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-10",
+                    "start_context": "despite the lack of task-specific tuning",
+                    "end_context": "with the exception of the Recurrent"
+                }
+            ]
+        }
+    },
+    {
+        "subject": "自注意力相对循环与卷积的计算特性",
+        "predicate": "事实",
+        "object": "第 4 节的三个比较标准（每层总计算复杂度、可并行化的计算量即最少顺序操作次数、网络上远距离依赖的路径长度）源自作者对使用 self-attention 用意的论证（Motivating our use of self-attention we consider three desiderata）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "Motivating our use of self-attention we consider three desiderata",
+                    "end_context": "we consider three desiderata."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "自注意力相对循环与卷积的计算特性",
+        "predicate": "确定性",
+        "object": "Table 1 中的复杂度、顺序操作与最大路径长度数字为原文给出的理论比较（渐近复杂度 O 表示），而非本文实测；原文未报告 wall-clock 训练时间的直接对照实验，仅在第 5.2 节单独报告 Transformer 的训练步时（base 0.4 秒/步、big 1.0 秒/步）。",
+        "metadata": {
+            "op": "Add",
+            "ref": [
+                {
+                    "page_id": "page-6",
+                    "start_context": "In this section we compare various aspects of self-attention layers to the recurrent and convolu",
+                    "end_context": "Motivating our use of self-attention we consider three desiderata."
+                }
+            ]
+        }
+    },
+    {
+        "subject": "article",
+        "predicate": "插件",
+        "object": "1",
+        "metadata": {
+            "op": "Add",
+            "ref": [],
+            "position": {
+                "section_id": "page-1",
+                "offset": 0
+            }
+        }
+    }
+]
